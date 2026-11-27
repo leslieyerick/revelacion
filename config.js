@@ -3,8 +3,8 @@
 // =====================================================================
 window.CONFIG = {
   // 1) Supabase → Project Settings → API (o "Data API" / "API Keys")
-  SUPABASE_URL: "",          // ej. "https://abcdxyz.supabase.co"
-  SUPABASE_KEY: "",          // la clave "anon" o "publishable" (es pública, no la "service_role")
+  SUPABASE_URL: "https://wymaikcmghsnzsiuhhth.supabase.co/rest/v1/",          // ej. "https://abcdxyz.supabase.co"
+  SUPABASE_KEY: "sb_publishable_kPOJ2dPWD3RtzlRJyvg-Sg_zxZhRvoK",          // la clave "anon" o "publishable" (es pública, no la "service_role")
 
   // 2) La dirección pública de tu invitación en GitHub Pages
   URL_INVITACION: "",        // ej. "https://erick.github.io/revelacion/"
@@ -23,6 +23,12 @@ window.CONFIG = {
   FOTO_ECO: "assets/ecografia.jpg",
   FOTO_PAPAS: "assets/nosotros.jpg",
   MUSICA: "assets/cancion.mp3",   // opcional; si no existe, el botón se oculta
+  CANCION_TITULO: "Te Esperaba",
+  CANCION_ARTISTA: "Carlos Rivera",
+  CANCION_SPOTIFY: "https://open.spotify.com/track/22t10FTx8y3pC5fjLuKJ8K",
+    CANCION_YOUTUBE: "https://www.youtube.com/watch?v=Rir_fuLX7HM",
+  AUTO_CANCION: true,
+  CANCION_INICIO: 0,
 
   // Nuestra canción (botón que abre la canción oficial). Para quitarla, deja CANCION_TITULO: ""
   CANCION_TITULO: "Te Esperaba",
