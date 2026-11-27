@@ -24,6 +24,14 @@ window.CONFIG = {
   FOTO_PAPAS: "assets/nosotros.jpg",
   MUSICA: "assets/cancion.mp3",   // opcional; si no existe, el botón se oculta
 
+  // Nuestra canción (botón que abre la canción oficial). Para quitarla, deja CANCION_TITULO: ""
+  CANCION_TITULO: "Te Esperaba",
+  CANCION_ARTISTA: "Carlos Rivera",
+  CANCION_SPOTIFY: "https://open.spotify.com/track/22t10FTx8y3pC5fjLuKJ8K",
+  CANCION_YOUTUBE: "https://www.youtube.com/watch?v=Rir_fuLX7HM",
+  AUTO_CANCION: true,        // suena sola al abrir el sobre (pon false para desactivarlo)
+  CANCION_INICIO: 0,         // segundo desde el que empieza (ej. 30 para saltar la intro)
+
   // Fotos de los regalos sugeridos (si no las subes, se muestra un dibujo)
   IMG_TOALLITAS: "assets/toallitas.jpg",
   IMG_PANALES: "assets/panales.jpg",

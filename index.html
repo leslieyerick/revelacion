@@ -189,6 +189,16 @@ h2{font:600 clamp(30px,6.5vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin
 .pol::before{content:"";position:absolute;top:-18px;left:50%;margin-left:-6px;width:12px;height:28px;border-radius:3px;background:linear-gradient(#d9c08f,#b8955a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .pol .img{aspect-ratio:1;border-radius:2px;overflow:hidden;background:#f6efe4;display:grid;place-items:center}
 .pol img{width:100%;height:100%;object-fit:cover;display:block}
+.cancion{display:flex;align-items:center;gap:16px;margin:26px auto 0;max-width:440px;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#fffaf0,#f6ead3);border:1px solid var(--gold2);box-shadow:0 12px 24px -18px rgba(80,55,25,.6);color:#2f261b}
+.vinilo{width:84px;height:84px;flex:none;animation:gira 5s linear infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.cancion{flex-wrap:wrap}
+.can-tx{display:grid;gap:1px;min-width:0;flex:1}
+.yt{flex:1 1 100%;aspect-ratio:16/9;min-height:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.can-tx small{font-weight:800;color:#a07a3c;font-size:13px}
+.can-tx b{font:700 24px/1.1 "Cormorant Garamond",serif}
+.can-tx span{font-size:15px;color:#6f604b}
+.can-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.can-bt .btn{min-height:38px;padding:0 12px;font-size:14px}
 .pol p{margin:0;padding:8px 2px 10px;text-align:center;font:600 clamp(19px,5vw,24px)/1.1 Caveat,cursive}
 
 /* ---------- dónde ---------- */
@@ -508,6 +518,13 @@ body.listo .hero>:nth-child(7){animation-delay:1.05s}body.listo .hero>:nth-child
       <svg class="cuerda" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 40 400 4" fill="none" stroke="#c9a86c" stroke-width="1.5"/></svg>
       <div class="fotos" id="fotos"></div>
     </div>
+    <div class="cancion" id="cancion">
+      <svg class="vinilo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f2620"/><circle cx="50" cy="50" r="40" fill="none" stroke="#4a3e34" stroke-width="1"/><circle cx="50" cy="50" r="33" fill="none" stroke="#4a3e34" stroke-width="1"/><circle cx="50" cy="50" r="26" fill="none" stroke="#4a3e34" stroke-width="1"/><circle cx="50" cy="50" r="17" fill="#e8d29b"/><circle cx="50" cy="50" r="11" fill="none" stroke="#c9a86c" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="50" cy="50" r="2.5" fill="#2f2620"/><path d="M22 30a34 34 0 0 1 14-12" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div class="can-tx"><small>♪ Nuestra canción</small><b id="canTit">Te Esperaba</b><span id="canArt">Carlos Rivera</span>
+        <div class="can-bt"><a class="btn mini" id="canSpot" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5q5-1.5 9.5 1M8 12.5q4-1 7.5 1M8.5 15.3q3-.7 5.5.8"/></svg>Spotify</a>
+        <a class="btn sec mini" id="canYt" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>YouTube</a></div></div>
+      <div class="yt" id="ytBox" hidden><div id="ytPlayer"></div></div>
+    </div>
   </section>
 
   <section class="sheet reveal" aria-labelledby="t-cd">
@@ -712,6 +729,11 @@ if(C.WHATSAPP){const p=$("consulta");p.hidden=false;p.textContent="¿Dudas? Escr
  const q=new URLSearchParams({action:"TEMPLATE",text:"Revelación de género · "+C.PAPAS,dates:z(ini)+"/"+z(fin),details:"¿Niño o niña? Te esperamos para descubrirlo juntos. "+(C.URL_INVITACION||""),location:C.LUGAR||""});
  $("calGoogle").href="https://calendar.google.com/calendar/render?"+q.toString();$("calIos").href=C.CALENDARIO_ICS}
 
+/* ---------- nuestra canción ---------- */
+$("canTit").textContent=C.CANCION_TITULO||"Te Esperaba";$("canArt").textContent=C.CANCION_ARTISTA||"Carlos Rivera";
+{const sp=C.CANCION_SPOTIFY||"",yt=C.CANCION_YOUTUBE||"";if(/^https:\/\//.test(sp))$("canSpot").href=sp;else $("canSpot").hidden=true;if(/^https:\/\//.test(yt))$("canYt").href=yt;else $("canYt").hidden=true;
+ if(!C.CANCION_TITULO&&C.CANCION_TITULO!==undefined)$("cancion").hidden=true}
+
 /* ---------- fotos colgadas ---------- */
 function polaroid(src,pie,tono){
   const f=document.createElement("figure");f.className="pol";const box=document.createElement("div");box.className="img";
@@ -721,11 +743,21 @@ function polaroid(src,pie,tono){
 $("fotos").append(polaroid(C.FOTO_ECO,"Nuestro bebé","#c3dbea"),polaroid(C.FOTO_PAPAS,"Leslie y Erick","#efc9cd"));
 
 /* ---------- música ---------- */
-const audio=$("audio");let musicaOk=false;
-if(C.MUSICA){audio.src=C.MUSICA;audio.addEventListener("canplay",()=>{musicaOk=true;$("musica").hidden=false},{once:true});audio.addEventListener("error",()=>{$("musica").hidden=true});audio.load()}
-function tocar(on){if(on&&!musicaOk)return;if(on)audio.play().then(()=>{$("musica").classList.add("on");$("musica").setAttribute("aria-label","Pausar música")}).catch(()=>{});
-  else{audio.pause();$("musica").classList.remove("on");$("musica").setAttribute("aria-label","Reproducir música")}}
-$("musica").onclick=()=>tocar(audio.paused);
+const audio=$("audio");let musicaOk=false,yt=null,ytListo=false,quiere=false,ytSuena=false;
+const ytId=(()=>{const m=String(C.CANCION_YOUTUBE||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:""})();
+const usarYT=!!ytId&&C.AUTO_CANCION!==false;
+function marcaMusica(on){$("musica").classList.toggle("on",on);$("musica").setAttribute("aria-label",on?"Pausar música":"Reproducir música")}
+if(usarYT){$("ytBox").hidden=false;
+  window.onYouTubeIframeAPIReady=()=>{try{yt=new YT.Player("ytPlayer",{videoId:ytId,host:"https://www.youtube-nocookie.com",
+    playerVars:{playsinline:1,rel:0,modestbranding:1,start:Math.max(0,parseInt(C.CANCION_INICIO,10)||0)},
+    events:{onReady:()=>{ytListo=true;$("musica").hidden=false;if(quiere){try{yt.setVolume(70);yt.playVideo()}catch{}}},
+      onStateChange:e=>{ytSuena=e.data===1;marcaMusica(ytSuena)},onError:()=>{$("ytBox").hidden=true;$("musica").hidden=true}}})}catch{$("ytBox").hidden=true}};
+  const sc2=document.createElement("script");sc2.src="https://www.youtube.com/iframe_api";sc2.onerror=()=>{$("ytBox").hidden=true};document.head.append(sc2)}
+else if(C.MUSICA){audio.src=C.MUSICA;audio.addEventListener("canplay",()=>{musicaOk=true;$("musica").hidden=false},{once:true});audio.addEventListener("error",()=>{$("musica").hidden=true});audio.load()}
+function tocar(on){
+  if(usarYT){quiere=on;if(!ytListo)return;try{if(on){yt.setVolume(70);yt.playVideo()}else yt.pauseVideo()}catch{}return}
+  if(on&&!musicaOk)return;if(on)audio.play().then(()=>marcaMusica(true)).catch(()=>{});else{audio.pause();marcaMusica(false)}}
+$("musica").onclick=()=>tocar(usarYT?!ytSuena:audio.paused);
 
 /* ---------- intro: el invitado abre el sobre ---------- */
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch{}window.scrollTo(0,0);
