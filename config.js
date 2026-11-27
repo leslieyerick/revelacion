@@ -1,0 +1,33 @@
+// =====================================================================
+//  Configuración de la invitación — lo único que necesitas editar
+// =====================================================================
+window.CONFIG = {
+  // 1) Supabase → Project Settings → API (o "Data API" / "API Keys")
+  SUPABASE_URL: "",          // ej. "https://abcdxyz.supabase.co"
+  SUPABASE_KEY: "",          // la clave "anon" o "publishable" (es pública, no la "service_role")
+
+  // 2) La dirección pública de tu invitación en GitHub Pages
+  URL_INVITACION: "",        // ej. "https://erick.github.io/revelacion/"
+
+  // 3) Datos del evento
+  PAPAS: "Leslie & Erick",
+  FECHA_TEXTO: "Martes 8 de diciembre",
+  HORA_TEXTO: "4:00 p. m.",
+  EVENTO_ISO: "2026-12-08T16:00:00-05:00",
+  DURACION_HORAS: 4,         // para el calendario del celular
+  LUGAR: "",                 // ej. "Casa de los abuelos · Av. Los Pinos 123, Surco" (vacío = "por confirmar")
+  MAPA_URL: "",              // enlace de Google Maps (empieza con https://)
+  WHATSAPP: "",              // número para consultas, con código de país: "51987654321"
+
+  // 4) Fotos y música (súbelas a la carpeta assets/ con estos nombres)
+  FOTO_ECO: "assets/ecografia.jpg",
+  FOTO_PAPAS: "assets/nosotros.jpg",
+  MUSICA: "assets/cancion.mp3",   // opcional; si no existe, el botón se oculta
+
+  // Fotos de los regalos sugeridos (si no las subes, se muestra un dibujo)
+  IMG_TOALLITAS: "assets/toallitas.jpg",
+  IMG_PANALES: "assets/panales.jpg",
+
+  // 5) Archivo para agregar al calendario del iPhone (edita LOCATION dentro cuando tengan el lugar)
+  CALENDARIO_ICS: "evento.ics"
+};
