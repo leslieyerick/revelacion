@@ -3,7 +3,7 @@
 // =====================================================================
 window.CONFIG = {
   // 1) Supabase → Project Settings → API (o "Data API" / "API Keys")
-  SUPABASE_URL: "https://wymaikcmghsnzsiuhhth.supabase.co/rest/v1/",          // ej. "https://abcdxyz.supabase.co"
+  SUPABASE_URL: "https://wymaikcmghsnzsiuhhth.supabase.co",          // ej. "https://abcdxyz.supabase.co"
   SUPABASE_KEY: "sb_publishable_kPOJ2dPWD3RtzlRJyvg-Sg_zxZhRvoK",          // la clave "anon" o "publishable" (es pública, no la "service_role")
 
   // 2) La dirección pública de tu invitación en GitHub Pages
