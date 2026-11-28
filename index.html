@@ -394,15 +394,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .corazon{position:fixed;z-index:60;pointer-events:none;font-size:0;width:22px;height:22px;animation:corazon 1.6s ease-out forwards}
 @keyframes corazon{to{transform:translate(var(--vx),-180px) scale(1.4);opacity:0}}
 
+.wa-btn{background:#25d366;border-color:#25d366;color:#fff}.wa-btn svg{width:22px;height:22px}
+#bajar{position:fixed;right:16px;bottom:16px;z-index:40;display:none;flex-direction:column;align-items:center;gap:2px;width:58px;padding:8px 0 6px;border-radius:30px;border:0;background:var(--gold);color:#fff;font:800 11px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 8px 18px -8px rgba(120,85,30,.8);transition:opacity .3s,transform .3s}
+#bajar svg{width:22px;height:22px;animation:flecha 1.4s ease-in-out infinite}
+@keyframes flecha{50%{transform:translateY(5px)}}
+@media(max-width:760px){body.listo #bajar{display:flex}}
+#bajar.fin{opacity:0;transform:translateY(20px);pointer-events:none}
+.mapa-emb{position:relative;width:100%;aspect-ratio:4/3;max-height:380px;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 auto 14px;background:#efe4d1;box-shadow:0 10px 22px -16px rgba(80,55,25,.6)}
+.mapa-emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{text-align:center;padding:30px 0 100px;color:var(--mut)}
 .luna{width:min(60vw,230px);height:auto;display:block;margin:0 auto 4px;overflow:visible}
 .zz{animation:sube 3.2s linear infinite;opacity:0}
 footer .script{font:400 40px/1.2 Parisienne,cursive;color:var(--gold);display:block}
-#musica{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+#musica{position:fixed;left:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
 #musica svg{width:22px;height:22px}
 #musica.on svg{animation:gira 4s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-.demo{position:fixed;left:16px;bottom:22px;z-index:60;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.demo{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:60;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 14px;border-radius:99px;white-space:nowrap}
 .reveal{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1.15)}
 .reveal.visto{opacity:1;transform:none}
 .reveal>*:not(.badge){opacity:0}
@@ -589,7 +597,7 @@ body.listo .hero>:nth-child(7){animation-delay:1.05s}body.listo .hero>:nth-child
   <section class="sheet reveal" id="confirmar" aria-labelledby="t-rsvp">
     <div class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
     <h2 id="t-rsvp">¿Nos acompañas?</h2>
-    <p class="lead" id="rsvpLead">Confírmanos antes del domingo 6 de diciembre.</p>
+    <p class="lead" id="rsvpLead">Confírmanos tu asistencia hasta el viernes 4 de diciembre para preparar todo con cariño.</p>
     <div id="rsvp"></div>
     <div class="cal">
       <p><svg class="ico" viewBox="0 0 24 24" style="color:var(--gold)"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Agéndalo en tu celular</p>
@@ -650,10 +658,11 @@ body.listo .hero>:nth-child(7){animation-delay:1.05s}body.listo .hero>:nth-child
     </svg>
     <span class="script">Con amor</span>
     <span id="firma">Leslie &amp; Erick</span>
-    <p id="consulta" hidden style="margin:10px 0 0;font-size:14px"></p>
+    <p style="margin:14px 0 0"><a class="btn wa-btn" id="consulta" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.4.1.6 0l.5-.5c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.6.6-3.4-.3a9.3 9.3 0 0 1-4.1-4.1C8.4 10.1 8.7 9 9 8.5z" fill="currentColor"/></svg>¿Dudas? Escríbenos por WhatsApp</a></p>
   </footer>
 </main>
 
+<button id="bajar" type="button" aria-label="Bajar a la siguiente sección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Desliza</button>
 <button id="musica" type="button" aria-label="Reproducir música" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
 </button>
@@ -716,7 +725,7 @@ const msgErr=e=>{const m=String(e&&e.message||e||"");for(const k in ERR)if(m.inc
 
 /* ---------- datos (Supabase o demostración) ---------- */
 const demo={fam:{nombre:"Familia Quispe",adultos:3,ninos:1,estado:"invitado",conf_adultos:0,conf_ninos:0,nota:"",votos:[],mensajes:0,integrantes:["Juan","María","Sofía"],max_cambios:3},
-  info:{evento_inicio:C.EVENTO_ISO,cierre_rsvp:"2026-12-06T23:59:00-05:00",cierre_mensajes:"2026-12-07T16:00:00-05:00",cierre_votos:"2026-12-08T18:00:00-05:00",max_votos:2,resultado:null}};
+  info:{evento_inicio:C.EVENTO_ISO,cierre_rsvp:"2026-12-04T23:59:00-05:00",cierre_mensajes:"2026-12-07T16:00:00-05:00",cierre_votos:"2026-12-08T18:00:00-05:00",max_votos:2,resultado:null}};
 async function rpc(fn,args){
   if(DEMO){const d=demo;d.info.ahora=new Date().toISOString();
     if(fn==="info_evento")return {...d.info};
@@ -731,6 +740,7 @@ async function rpc(fn,args){
   const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
 const ahora=()=>Date.now()+offset;
 const abierto=iso=>!iso||ahora()<new Date(iso).getTime();
+const fmtDia=iso=>new Date(iso).toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long",timeZone:"America/Lima"}).replace(",","");
 const fmt=iso=>new Date(iso).toLocaleString("es-PE",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit",timeZone:"America/Lima"}).replace(/\s?a\.?\s?m\.?/i," a. m.").replace(/\s?p\.?\s?m\.?/i," p. m.");
 
 /* ---------- textos desde config ---------- */
@@ -738,10 +748,23 @@ $("papas").textContent=C.PAPAS;$("tPapas").textContent="de "+C.PAPAS;$("cPap").t
 $("fecha").textContent=C.FECHA_TEXTO;$("hora").textContent=C.HORA_TEXTO;$("cFecha").textContent=C.FECHA_TEXTO+" · "+C.HORA_TEXTO;
 if(C.LUGAR)$("lugar").textContent=C.LUGAR;
 if(/^https:\/\//.test(C.MAPA_URL||"")){$("mapa").href=C.MAPA_URL;$("mapa").hidden=false}
-if(C.WHATSAPP){const p=$("consulta");p.hidden=false;p.textContent="¿Dudas? Escríbenos al WhatsApp +"+String(C.WHATSAPP).replace(/\D/g,"")}
+if(C.WHATSAPP){const n=String(C.WHATSAPP).replace(/\D/g,"");const a=$("consulta");a.href="https://wa.me/"+n+"?text="+encodeURIComponent("Hola Leslie y Erick 😊 Tengo una consulta sobre la revelación de género.");a.hidden=false}
 {const ini=new Date(C.EVENTO_ISO),fin=new Date(ini.getTime()+C.DURACION_HORAS*36e5);const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
  const q=new URLSearchParams({action:"TEMPLATE",text:"Revelación de género · "+C.PAPAS,dates:z(ini)+"/"+z(fin),details:"¿Niño o niña? Te esperamos para descubrirlo juntos. "+(C.URL_INVITACION||""),location:C.LUGAR||""});
  $("calGoogle").href="https://calendar.google.com/calendar/render?"+q.toString();$("calIos").href=C.CALENDARIO_ICS}
+
+/* ---------- botón flotante para bajar (móvil) ---------- */
+{const bt=$("bajar");const secs=()=>[...document.querySelectorAll("main .hero, main section, footer")];
+ const upd=()=>{bt.classList.toggle("fin",innerHeight+scrollY>=document.documentElement.scrollHeight-140)};
+ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+ bt.onclick=()=>{const y0=scrollY+80;const nx=secs().find(e=>e.getBoundingClientRect().top+scrollY>y0+20);
+   const y=nx?nx.getBoundingClientRect().top+scrollY-(nx.tagName==="SECTION"?44:10):document.documentElement.scrollHeight;
+   (window.scrollSuave||((v)=>window.scrollTo({top:v,behavior:"smooth"})))(y)}}
+
+/* ---------- mapa embebido ---------- */
+{const q=C.MAPA_EMBED||(C.LUGAR?"https://www.google.com/maps?q="+encodeURIComponent(C.MAPA_BUSQUEDA||C.LUGAR)+"&z=16&output=embed":"");
+ if(/^https:\/\/(www\.)?google\.[a-z.]+\/maps/.test(q)){const svg=document.querySelector("svg.mapa");const d=document.createElement("div");d.className="mapa-emb";
+   const f=document.createElement("iframe");f.src=q;f.title="Mapa: "+(C.LUGAR||"lugar del evento");f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true;d.append(f);svg.replaceWith(d)}}
 
 /* ---------- nuestra canción ---------- */
 $("canTit").textContent=C.CANCION_TITULO||"Te Esperaba";$("canArt").textContent=C.CANCION_ARTISTA||"Carlos Rivera";
@@ -918,6 +941,7 @@ function estrella(d){if(d._ro)return;const id="b"+Math.random().toString(36).sli
     <g><path d="M0 -11l3.2 7.4 8 .8-6 5.3 1.8 7.9L0 6.2l-7 4.2 1.8-7.9-6-5.3 8-.8z" fill="#f3c74f" stroke="#fff" stroke-width="1.4"/><animateMotion dur="3s" repeatCount="indefinite" rotate="0"><mpath href="#${id}"/></animateMotion></g>`};
   dib();d._ro=new ResizeObserver(dib);d._ro.observe(d)}
 function quitaEstrella(d){if(d._ro){d._ro.disconnect();d._ro=null}d.querySelectorAll(".borde-estrella").forEach(e=>e.remove())}
+window.scrollSuave=y=>scrollSuave(y);
 function scrollSuave(y){const se=document.scrollingElement||document.documentElement,ini=se.scrollTop,dif=y-ini,t0=performance.now(),D=900;
   if(Math.abs(dif)<4)return;(function paso(t){const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const v=ini+dif*e;se.scrollTop=v;window.scrollTo(0,v);if(p<1)requestAnimationFrame(paso)})(t0)}
 function irARegalo(k){const d=$("reg-"+k);if(!d)return;
@@ -966,7 +990,7 @@ function confeti(tipo){if(REDUCE)return;
 /* ---------- arranque ---------- */
 function pintarTodo(){
   if(info&&info.resultado){const r=$("resultado");r.hidden=false;const n=info.resultado==="nino";r.textContent=n?"¡Es niño!":"¡Es niña!";r.style.background=n?"var(--cel)":"var(--rosa)";r.style.color=n?"#24445a":"#6b3038"}
-  if(info)$("rsvpLead").textContent=abierto(info.cierre_rsvp)?"Confírmanos antes del "+fmt(info.cierre_rsvp)+" para preparar todo con cariño.":"";
+  if(info)$("rsvpLead").textContent=abierto(info.cierre_rsvp)?"Confírmanos tu asistencia hasta el "+fmtDia(info.cierre_rsvp)+" para preparar todo con cariño.":"";
   rsvpRender();votoRender();msjRender()}
 async function cargar(){
   try{info=await rpc("info_evento",{});if(info&&info.ahora)offset=new Date(info.ahora).getTime()-Date.now()}catch{}
