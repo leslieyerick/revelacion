@@ -7,7 +7,7 @@ window.CONFIG = {
   SUPABASE_KEY: "sb_publishable_kPOJ2dPWD3RtzlRJyvg-Sg_zxZhRvoK",          // la clave "anon" o "publishable" (es pública, no la "service_role")
 
   // 2) La dirección pública de tu invitación en GitHub Pages
-  URL_INVITACION: "",        // ej. "https://erick.github.io/revelacion/"
+  URL_INVITACION: "https://leslieyerick.github.io/revelacion/",        // ej. "https://erick.github.io/revelacion/"
 
   // 3) Datos del evento
   PAPAS: "Leslie & Erick",
