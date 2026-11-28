@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Leslie y Erick//Revelacion//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:revelacion-leslie-erick-20261208@invitacion
+DTSTAMP:20261126T000000Z
+DTSTART:20261208T203000Z
+DTEND:20261209T003000Z
+SUMMARY:Revelación de género · Leslie & Erick
+DESCRIPTION:¿Niño o niña? Te esperamos para descubrirlo juntos. Ubicación: https://maps.app.goo.gl/xkbcMKYN7VvPq7BGA
+LOCATION:Alessio’s Salón de Eventos
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la revelación de Leslie & Erick
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:En 2 horas: revelación de Leslie & Erick
+END:VALARM
+END:VEVENT
+END:VCALENDAR
