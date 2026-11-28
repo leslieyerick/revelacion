@@ -752,7 +752,7 @@ $("canTit").textContent=C.CANCION_TITULO||"Te Esperaba";$("canArt").textContent=
 function polaroid(src,pie,tono){
   const f=document.createElement("figure");f.className="pol";const box=document.createElement("div");box.className="img";
   box.innerHTML=`<svg viewBox="0 0 120 120" width="72%" aria-hidden="true"><circle cx="60" cy="54" r="34" fill="${tono}"/><path d="M45 58q15 16 30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="49" cy="47" r="4" fill="#fff"/><circle cx="71" cy="47" r="4" fill="#fff"/><text x="60" y="112" text-anchor="middle" font-family="Caveat,cursive" font-size="17" fill="#857560">Muy pronto</text></svg>`;
-  if(src){const im=new Image();im.alt=pie;im.loading="lazy";im.onload=()=>{box.innerHTML="";box.append(im)};im.src=src}
+  if(src){const im=new Image();im.alt=pie;im.onload=()=>{box.innerHTML="";box.append(im)};im.src=src}
   const p=document.createElement("p");p.textContent=pie;f.append(box,p);return f}
 $("fotos").append(polaroid(C.FOTO_ECO,"Nuestro bebé","#c3dbea"),polaroid(C.FOTO_PAPAS,"Leslie y Erick","#efc9cd"));
 
