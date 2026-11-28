@@ -873,8 +873,8 @@ function globoVuela(btn,v){if(REDUCE)return;const r=btn.getBoundingClientRect();
   g.style.left=(r.left+r.width/2-23)+"px";g.style.top=(r.top+10)+"px";g.style.setProperty("--vx",((Math.random()-.5)*120)+"px");g.style.setProperty("--vr",((Math.random()-.5)*40)+"deg");
   document.body.append(g);setTimeout(()=>g.remove(),1900)}
 const REGALO={
- nino:{t:"Team niño",kw:"Toallitas húmedas",marca:"Huggies Puro y Natural o One&Done",img:C.IMG_TOALLITAS||"assets/toallitas.jpg"},
- nina:{t:"Team niña",kw:"Pañales",marca:"Huggies Dermacare o Natural Care",extra:"Talla P, M o G",img:C.IMG_PANALES||"assets/panales.jpg"}};
+ nino:{t:"Team niño",kw:"Toallitas húmedas",marca:"Huggies Puro y Natural",img:C.IMG_TOALLITAS||"assets/toallitas.jpg"},
+ nina:{t:"Team niña",kw:"Pañales",marca:"Huggies Dermacare",extra:"Talla P, M o G",img:C.IMG_PANALES||"assets/panales.jpg"}};
 const DIB={
  nino:`<svg viewBox="0 0 140 110" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f0f8"/><stop offset="1" stop-color="#a9cbe0"/></linearGradient></defs>
   <ellipse cx="70" cy="102" rx="50" ry="5" fill="#3d3327" opacity=".12"/>
@@ -935,7 +935,7 @@ function chispas(d){const r=d.getBoundingClientRect();for(let i=0;i<12;i++){cons
 let tPinta=null;
 $("texto").addEventListener("input",()=>{$("lienzo").classList.add("pintando");clearTimeout(tPinta);tPinta=setTimeout(()=>$("lienzo").classList.remove("pintando"),700)});
 function msjRender(){const cerr=info&&!abierto(info.cierre_mensajes);
-  if(info)$("msjLead").textContent=cerr?"Los mensajes ya cerraron. ¡Gracias a todos por tanto cariño!":"Lo guardaremos con cariño para leerlo con nuestro bebé. Puedes escribir hasta el "+fmt(info.cierre_mensajes);
+  if(info)$("msjLead").textContent=cerr?"Los mensajes ya cerraron. ¡Gracias a todos por tanto cariño!":"Lo guardaremos con cariño para leerlo con nuestro bebé.";
   $("fMsj").hidden=!!cerr;
   if(!fam){$("enviarMsj").disabled=true;$("texto").disabled=true;$("msjErr").textContent="Para escribir, abre el enlace personal que te enviamos por WhatsApp."}
   else{$("enviarMsj").disabled=false;$("texto").disabled=false;if($("msjErr").dataset.k==="link")$("msjErr").textContent="";if(!$("autor").value)$("autor").value=fam.nombre}
