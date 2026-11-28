@@ -12,7 +12,7 @@ window.CONFIG = {
   // 3) Datos del evento
   PAPAS: "Leslie & Erick",
   FECHA_TEXTO: "Martes 8 de diciembre",
-  HORA_TEXTO: "3:00 p. m.",
+  HORA_TEXTO: "3:30 p. m.",
   EVENTO_ISO: "2026-12-08T15:30:00-05:00",
   DURACION_HORAS: 7,         // para el calendario del celular
   LUGAR: "Alessio’s Salón de Eventos",                 // ej. "Casa de los abuelos · Av. Los Pinos 123, Surco" (vacío = "por confirmar")
