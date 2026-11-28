@@ -12,12 +12,12 @@ window.CONFIG = {
   // 3) Datos del evento
   PAPAS: "Leslie & Erick",
   FECHA_TEXTO: "Martes 8 de diciembre",
-  HORA_TEXTO: "4:00 p. m.",
-  EVENTO_ISO: "2026-12-08T16:00:00-05:00",
-  DURACION_HORAS: 4,         // para el calendario del celular
-  LUGAR: "",                 // ej. "Casa de los abuelos · Av. Los Pinos 123, Surco" (vacío = "por confirmar")
-  MAPA_URL: "",              // enlace de Google Maps (empieza con https://)
-  WHATSAPP: "",              // número para consultas, con código de país: "51987654321"
+  HORA_TEXTO: "3:00 p. m.",
+  EVENTO_ISO: "2026-12-08T15:30:00-05:00",
+  DURACION_HORAS: 7,         // para el calendario del celular
+  LUGAR: "Alessio’s Salón de Eventos",                 // ej. "Casa de los abuelos · Av. Los Pinos 123, Surco" (vacío = "por confirmar")
+  MAPA_URL: "https://maps.app.goo.gl/xkbcMKYN7VvPq7BGA",              // enlace de Google Maps (empieza con https://)
+  WHATSAPP: "51962225826",              // número para consultas, con código de país: "51987654321"
 
   // 4) Fotos y música (súbelas a la carpeta assets/ con estos nombres)
   FOTO_ECO: "assets/ecografia.jpg",
@@ -26,7 +26,7 @@ window.CONFIG = {
   CANCION_TITULO: "Te Esperaba",
   CANCION_ARTISTA: "Carlos Rivera",
   CANCION_SPOTIFY: "https://open.spotify.com/track/22t10FTx8y3pC5fjLuKJ8K",
-    CANCION_YOUTUBE: "https://www.youtube.com/watch?v=Rir_fuLX7HM",
+  CANCION_YOUTUBE: "https://www.youtube.com/watch?v=Rir_fuLX7HM",
   AUTO_CANCION: true,
   CANCION_INICIO: 0,
 
