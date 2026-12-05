@@ -115,13 +115,17 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
 .mesas-top .mt-nums{display:flex;gap:28px;flex-wrap:wrap}
 .mesas-dash{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
 .mesas-dash>.card{margin:0}
-.mesas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.mesas-grid{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:12px 10px;align-items:start}
+.escenario{grid-column:1/-1;grid-row:1;text-align:center;padding:14px;border-radius:14px 14px 40px 40px;background:linear-gradient(180deg,#b8955a,#d6b77f);color:#fff;font:800 15px "Nunito Sans",sans-serif;letter-spacing:.2em;box-shadow:0 10px 20px -14px rgba(120,85,30,.8)}
+.pasillo{grid-column:2;align-self:stretch;border-left:2px dashed var(--line);border-right:2px dashed var(--line);display:grid;place-items:center;border-radius:8px}
+.pasillo span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.25em;color:var(--mut)}
+@media(max-width:600px){.mesas-grid{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:10px 6px}.mesa{padding:10px}.mesa svg{width:100%}.mesa svg .nm{font-size:17px}.mesa h3{font-size:18px}.mesa li{font-size:12.5px;grid-template-columns:8px 1fr auto;gap:5px}.mesa li button{width:26px;height:26px}.pasillo span{font-size:9px}}
 .mesa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .mesa.llena{border-color:#4f8a4b}
 .mesa h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:600 22px "Cormorant Garamond",serif}
 .mesa h3 small{font:800 13px "Nunito Sans",sans-serif;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mut)}
 .mesa.llena h3 small{background:#4f8a4b;color:#fff}
-.mesa svg{display:block;width:140px;height:140px;margin:0 auto 8px}
+.mesa svg{display:block;width:100%;max-width:290px;height:auto;margin:0 auto 8px;overflow:visible}
 .mesa ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .mesa li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .mesa li:last-child{border-bottom:0}
@@ -339,7 +343,7 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
 
 <script>
 {
-const C=Object.assign({REVELAR_DESDE:"2026-12-08T18:30:00-05:00",NOMBRE_NINO:"Santiago Emilia Alfaro Gomez",NOMBRE_NINA:"Naela Alessia Alfaro Gomez",PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",LUGAR:""},window.CONFIG||{});
+const C=Object.assign({REVELAR_DESDE:"2026-12-08T18:30:00-05:00",NOMBRE_NINO:"Santiago Emilio Alfaro Gomez",NOMBRE_NINA:"Naela Alessia Alfaro Gomez",PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",LUGAR:""},window.CONFIG||{});
 const $=id=>document.getElementById(id);
 const DEMO=!C.SUPABASE_URL||!C.SUPABASE_KEY;
 let sb=null,F=[],V=[],M=[],A=null,editId=null,tab="invitados";
@@ -464,6 +468,8 @@ function chips(){
     const b=el("button","chip");b.type="button";b.setAttribute("aria-pressed",String(fLado===k));b.append((k||"Todos")+" ");b.append(el("small",null,String(num)));b.onclick=()=>{fLado=k;chips();lista()};cl.append(b)}}
 
 /* ---------- mesas ---------- */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nomCorto=t=>{let n=t.startsWith("Acompañante")?"Acomp."+t.slice(11):t.split(/\s+/)[0];return n.length>10?n.slice(0,9)+"…":n};
 const etq=(p,f)=>p.endsWith(" · "+f.nombre)?p.slice(0,-(" · "+f.nombre).length):p;
 function personas(f){const ints=(f.integrantes||[]).slice(),base=ints.length,nn=Math.max(pers(f),base);for(let i=base;i<nn;i++)ints.push("Acompañante "+(i-base+1)+" · "+f.nombre);return ints}
 const NM=()=>Math.max(1,(A&&A.num_mesas)||8),NS=()=>Math.max(1,(A&&A.sillas_mesa)||8);
@@ -490,12 +496,15 @@ function mesasRender(){
     sin.append(d)}
   if(!hay)sin.append(el("p","empty","¡Todos tienen mesa! 🎉"));
   // mesas
-  const g=$("mGrid");g.textContent="";
-  for(let m=1;m<=NM();m++){const lista=oc[m],c=el("div","mesa"+(lista.length>=NS()?" llena":""));const h=el("h3",null,"Mesa "+m+" ");h.append(el("small",null,lista.length+"/"+NS()));
-    const S=NS(),R=52,cx=70,cy=70;let svg=`<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="34" fill="#f3e6cf" stroke="#c9a86c" stroke-width="2"/><text x="70" y="78" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="24" fill="#6b5636">${m}</text>`;
-    for(let i=0;i<S;i++){const a=-Math.PI/2+i*2*Math.PI/S,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),o=lista[i];const col=o?({Erick:"#93b9d1",Leslie:"#d9a2a9",Ambos:"#d6b77f"}[o.f.lado]||"#d6b77f"):"none";
-      svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${col}" stroke="${o?"#fff":"#c9b28a"}" stroke-width="2" ${o?"":'stroke-dasharray="3 3"'}/>`;
-      if(o&&(o.f.llegadas||{})[o.p])svg+=`<path d="M${(x-4).toFixed(1)} ${y.toFixed(1)}l3 3 5-6" fill="none" stroke="#2f5f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`}
+  const g=$("mGrid");g.textContent="";const half=Math.ceil(NM()/2);
+  g.append(el("div","escenario","ESCENARIO"));const pas=el("div","pasillo");pas.style.gridRow="2 / span "+half;pas.append(el("span",null,"PASILLO"));g.append(pas);
+  for(let m=1;m<=NM();m++){const lista=oc[m],c=el("div","mesa"+(lista.length>=NS()?" llena":""));c.style.gridColumn=m%2?"1":"3";c.style.gridRow=String(Math.ceil(m/2)+1);const h=el("h3",null,"Mesa "+m+" ");h.append(el("small",null,lista.length+"/"+NS()));
+    const S=NS(),R=56,RT=76,cx=150,cy=112;let svg=`<svg viewBox="0 0 300 224" role="img" aria-label="Mesa ${m}"><circle cx="${cx}" cy="${cy}" r="37" fill="#f3e6cf" stroke="#c9a86c" stroke-width="2"/><text x="${cx}" y="${cy+9}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="26" fill="#6b5636">${m}</text>`;
+    for(let i=0;i<S;i++){const a=-Math.PI/2+i*2*Math.PI/S,co=Math.cos(a),si=Math.sin(a),x=cx+R*co,y=cy+R*si,o=lista[i];const col=o?({Erick:"#93b9d1",Leslie:"#d9a2a9",Ambos:"#d6b77f"}[o.f.lado]||"#d6b77f"):"none";
+      svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${col}" stroke="${o?"#fff":"#c9b28a"}" stroke-width="2" ${o?"":'stroke-dasharray="3 3"'}/>`;
+      if(o&&(o.f.llegadas||{})[o.p])svg+=`<path d="M${(x-4).toFixed(1)} ${y.toFixed(1)}l3 3 5-6" fill="none" stroke="#2f5f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if(o){const nm=nomCorto(etq(o.p,o.f)),tx=cx+RT*co,ty=cy+RT*si+(si>0.3?9:si<-0.3?-3:4),anc=co>0.3?"start":co<-0.3?"end":"middle";
+        svg+=`<text class="nm" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="13" fill="#5a4a33">${esc(nm)}</text>`}}
     svg+="</svg>";c.append(h);c.insertAdjacentHTML("beforeend",svg);
     const ul=el("ul");for(const o of lista){const li=el("li");li.append(el("i","l-"+o.f.lado));const t=el("span",null,etq(o.p,o.f));t.append(el("small",null,o.f.nombre+((o.f.llegadas||{})[o.p]?" · llegó ✓":"")));li.append(t);
       const x=el("button",null,"✕");x.type="button";x.title="Quitar de la mesa";x.setAttribute("aria-label","Quitar a "+o.p+" de la mesa "+m);
@@ -565,8 +574,13 @@ function pdfGeneral(doc){const d=datosRep(),c=d.c,conInt=$("repInt").checked,W=d
   sec("SIN RESPONDER · "+pp(sinP),d.sin,AMB,"Abrió");
   sec("NO ASISTEN · "+pp(c.no.per),d.no,ROJO,null)}
 function pdfMesas(doc){const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=44,oc=ocupacion();let y=encabezado(doc,"Distribución de mesas",NM()+" mesas de "+NS()+" sillas · "+C.PAPAS);
-  const cols=2,gap=14,bw=(W-2*M-gap)/cols,bh=28+NS()*17+14;let i=0;
-  for(let m=1;m<=NM();m++){const col=i%cols;if(col===0&&i>0)y+=bh+gap;if(y+bh>H-40){doc.addPage();y=50}const x=M+col*(bw+gap);i++;
+  const gap=26,bw=(W-2*M-gap)/2,bh=28+NS()*17+14,half=Math.ceil(NM()/2);
+  doc.setFillColor(...ORO);doc.roundedRect(M,y,W-2*M,24,8,8,"F");doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text("E S C E N A R I O",W/2,y+16,{align:"center"});y+=36;
+  const y0=y;let yRow=y0;
+  const orden=[];for(let m=1;m<=NM();m++)orden.push([m,(m-1)%2]);
+  let filaAnt=-1;
+  for(const [m,col] of orden){const fila=Math.floor((m-1)/2);if(fila!==filaAnt){if(filaAnt>=0)yRow+=bh+12;if(yRow+bh>H-40){doc.addPage();yRow=50}filaAnt=fila}y=yRow;const x=M+col*(bw+gap);
+    if(col===1){doc.setDrawColor(225,214,194);doc.setLineDashPattern([3,3],0);doc.line(M+bw+gap/2,y,M+bw+gap/2,y+bh);doc.setLineDashPattern([],0)}
     const lista=oc[m];doc.setDrawColor(...ORO);doc.setLineWidth(1.2);doc.setFillColor(255,255,255);doc.roundedRect(x,y,bw,bh,10,10,"FD");
     doc.setFillColor(...CREMA);doc.roundedRect(x,y,bw,26,10,10,"F");doc.rect(x,y+14,bw,12,"F");
     doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(...TX);doc.text("Mesa "+m,x+12,y+18);doc.setFontSize(10);doc.setTextColor(...MU);doc.text(lista.length+" / "+NS(),x+bw-12,y+18,{align:"right"});
@@ -574,7 +588,7 @@ function pdfMesas(doc){const W=doc.internal.pageSize.getWidth(),H=doc.internal.p
       if(o){doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...TX);const nm=limpio(etq(o.p,o.f));doc.text(nm,x+22,yy);const nw=doc.getTextWidth(nm);
         doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MU);doc.text(doc.splitTextToSize(limpio(o.f.nombre),bw-40-nw)[0]||"",x+28+nw,yy)}
       else{doc.setDrawColor(225,214,194);doc.setLineWidth(.6);doc.line(x+22,yy+2,x+bw-14,yy+2)}}}
-  y+=bh+28;const sin=[];for(const f of F.filter(f=>f.estado==="confirmado")){for(const p of personas(f))if(!oc[(f.mesas||{})[p]])sin.push([limpio(etq(p,f)),limpio(f.nombre)])}
+  y=yRow+bh+28;const sin=[];for(const f of F.filter(f=>f.estado==="confirmado")){for(const p of personas(f))if(!oc[(f.mesas||{})[p]])sin.push([limpio(etq(p,f)),limpio(f.nombre)])}
   if(sin.length){if(y>H-80){doc.addPage();y=60}doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...AMB);doc.text("Confirmados sin mesa ("+sin.length+")",M,y);
     doc.autoTable({startY:y+8,body:sin,theme:"plain",margin:{left:M,right:M},styles:{fontSize:11,textColor:TX,cellPadding:5,lineColor:[232,220,199],lineWidth:{bottom:.6}},columnStyles:{0:{fontStyle:"bold"}}})}}
 function pdfPuerta(doc){const M=44;let y=encabezado(doc,"Lista para la puerta","Marca la casilla cuando llegue cada invitado · "+C.PAPAS);
