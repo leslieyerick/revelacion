@@ -20,6 +20,9 @@ window.CONFIG = {
   MAPA_BUSQUEDA: "Alessio's Salón de Eventos",
   MAPA_EMBED: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.1426569072714!2d-79.05566582594534!3d-8.08693068085749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d56ab1f1f67%3A0xccb5f5e11d8be5df!2sAlessio%E2%80%99s%20Sal%C3%B3n%20de%20Eventos!5e0!3m2!1ses-419!2spe!4v1795830279699!5m2!1ses-419!2spe",
   WHATSAPP: "51962225826",              // número para consultas, con código de país: "51987654321"
+  REVELAR_DESDE: "2026-12-08T18:30:00-05:00",
+  NOMBRE_NINO: "Santiago Emilia Alfaro Gomez",
+  NOMBRE_NINA: "Naela Alessia Alfaro Gomez",
 
   // 4) Fotos y música (súbelas a la carpeta assets/ con estos nombres)
   FOTO_ECO: "assets/ecografia.jpg",
