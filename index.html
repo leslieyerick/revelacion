@@ -402,6 +402,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #bajar.fin{opacity:0;transform:translateY(20px);pointer-events:none}
 .mapa-emb{position:relative;width:100%;aspect-ratio:4/3;max-height:380px;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 auto 14px;background:#efe4d1;box-shadow:0 10px 22px -16px rgba(80,55,25,.6)}
 .mapa-emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#revelado{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:auto;padding:24px 16px;text-align:center;transition:opacity .7s}
+#revelado.rv-nino{background:radial-gradient(120% 90% at 50% 30%,#f4f9fc,#cfe2ee)}
+#revelado.rv-nina{background:radial-gradient(120% 90% at 50% 30%,#fdf5f6,#f3d3d8)}
+#revelado.fuera{opacity:0;pointer-events:none}
+.rv-cielo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rv-in{position:relative;z-index:1;max-width:460px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:28px;padding:22px 22px 26px;box-shadow:0 24px 50px -28px rgba(60,40,20,.5);animation:entra 1s cubic-bezier(.2,.8,.2,1.1) both;color:#2f261b}
+.rv-k{margin:0;font-weight:800;color:#8a6a34;letter-spacing:.02em}
+.rv-bebe{width:min(48vw,200px);height:auto;display:block;margin:6px auto 0;overflow:visible;animation:flota 3.6s ease-in-out infinite}
+.rv-t{font:700 clamp(46px,13vw,68px)/1 "Cormorant Garamond",serif;margin:6px 0 2px}
+.rv-nino .rv-t{color:#3d6f8f}.rv-nina .rv-t{color:#a8506a}
+.rv-n{font:400 clamp(30px,8.5vw,42px)/1.2 Parisienne,cursive;margin:4px 0 12px;color:#7a5726}
+.rv-m{margin:0 0 6px;font-size:17px;line-height:1.55}
+.rv-f{margin:0 0 16px;font:italic 600 19px "Cormorant Garamond",serif;color:#8a6a34}
 footer{text-align:center;padding:30px 0 100px;color:var(--mut)}
 .luna{width:min(60vw,230px);height:auto;display:block;margin:0 auto 4px;overflow:visible}
 .zz{animation:sube 3.2s linear infinite;opacity:0}
@@ -436,7 +449,7 @@ body.listo .hero>:nth-child(7){animation-delay:1.05s}body.listo .hero>:nth-child
 .band{transform-box:fill-box;transform-origin:50% 0;animation:band 2.4s ease-in-out infinite}
 @keyframes band{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 </style>
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?t='+Date.now()+'"><\/script>')</script>
 </head>
 <body class="cerrado">
 
@@ -670,7 +683,7 @@ body.listo .hero>:nth-child(7){animation-delay:1.05s}body.listo .hero>:nth-child
 
 <script>
 {
-const C=Object.assign({PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",EVENTO_ISO:"2026-12-08T16:00:00-05:00",DURACION_HORAS:4,FOTO_ECO:"assets/ecografia.jpg",FOTO_PAPAS:"assets/nosotros.jpg",MUSICA:"assets/cancion.mp3",CALENDARIO_ICS:"evento.ics"},window.CONFIG||{});
+const C=Object.assign({NOMBRE_NINO:"Santiago Emilia Alfaro Gomez",NOMBRE_NINA:"Naela Alessia Alfaro Gomez",PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",EVENTO_ISO:"2026-12-08T16:00:00-05:00",DURACION_HORAS:4,FOTO_ECO:"assets/ecografia.jpg",FOTO_PAPAS:"assets/nosotros.jpg",MUSICA:"assets/cancion.mp3",CALENDARIO_ICS:"evento.ics"},window.CONFIG||{});
 const $=id=>document.getElementById(id);
 const REDUCE=false; // la invitación siempre se anima
 const DEMO=!C.SUPABASE_URL||!C.SUPABASE_KEY;
@@ -988,20 +1001,44 @@ function confeti(tipo){if(REDUCE)return;
     if(++f<120)requestAnimationFrame(loop);else cv.remove()})()}
 
 /* ---------- arranque ---------- */
+/* ---------- género revelado ---------- */
+let reveladoVisto=false;
+function bebeGenero(g){let b=BEBE;const n=g==="nino";
+  b=b.replace(/#e6d6bb/g,n?"#a9cbe0":"#e8b4bb").replace(/#eadcc4/g,n?"#c3dbea":"#efc9cd").replace(/#c9b28a/g,n?"#7fa7c2":"#d29aa2");
+  if(!n)b=b.replace('<path d="M57 22q4-10 12-5q-6 0-5 7"','<g><path d="M60 22l-12-8q-4 0-4 8t4 8z" fill="#e3899a"/><path d="M60 22l12-8q4 0 4 8t-4 8z" fill="#e3899a"/><circle cx="60" cy="22" r="4.5" fill="#d46f83"/></g><path d="M57 22q4-10 12-5q-6 0-5 7"');
+  else b=b.replace('<path d="M44 88q16 10 32 0" fill="none" stroke="#7fa7c2" stroke-width="2"/>','<path d="M44 88q16 10 32 0" fill="none" stroke="#7fa7c2" stroke-width="2"/><g><path d="M60 91l-10-6v12z" fill="#5f8fb0"/><path d="M60 91l10-6v12z" fill="#5f8fb0"/><circle cx="60" cy="91" r="3" fill="#4a7899"/></g>');
+  return b}
+function mostrarRevelado(){if(reveladoVisto||!info||!info.resultado)return;reveladoVisto=true;const n=info.resultado==="nino",nom=n?C.NOMBRE_NINO:C.NOMBRE_NINA;
+  const o=document.createElement("div");o.id="revelado";o.className=n?"rv-nino":"rv-nina";o.setAttribute("role","dialog");o.setAttribute("aria-label","El género fue revelado");
+  o.innerHTML=`<div class="rv-cielo" aria-hidden="true"></div><div class="rv-in">
+    <p class="rv-k">✨ ¡El secreto fue revelado! ✨</p>
+    <svg class="rv-bebe" viewBox="0 0 120 150" aria-hidden="true"><g class="saluda sentado">${bebeGenero(info.resultado)}</g></svg>
+    <h2 class="rv-t">${n?"¡Es niño!":"¡Es niña!"}</h2>
+    <p class="rv-n"></p>
+    <p class="rv-m">Gracias por ser parte de este momento tan especial. Tu cariño nos acompañará siempre.</p>
+    <p class="rv-f"></p>
+    <button class="btn" type="button" id="rvVer">Ver la invitación</button></div>`;
+  o.querySelector(".rv-n").textContent=nom;o.querySelector(".rv-f").textContent="Con amor, "+C.PAPAS;
+  document.body.append(o);poblarCielo(o.querySelector(".rv-cielo"),12,3,10,30,60,140,240);
+  o.querySelectorAll(".rv-cielo .g svg ellipse:first-child").forEach(e=>e.setAttribute("fill",n?"#c3dbea":"#efc9cd"));
+  document.body.classList.add("cerrado");setTimeout(()=>confeti(info.resultado),600);setTimeout(()=>confeti(info.resultado),2200);
+  o.querySelector("#rvVer").onclick=()=>{o.classList.add("fuera");tocar(true);const itx=$("intro");if(itx&&!itx.hidden){itx.hidden=true;itx.setAttribute("aria-hidden","true")}
+    document.body.classList.remove("cerrado");document.body.classList.add("listo");setTimeout(()=>o.remove(),700)}}
+
 function pintarTodo(){
-  if(info&&info.resultado){const r=$("resultado");r.hidden=false;const n=info.resultado==="nino";r.textContent=n?"¡Es niño!":"¡Es niña!";r.style.background=n?"var(--cel)":"var(--rosa)";r.style.color=n?"#24445a":"#6b3038"}
+  if(info&&info.resultado){const r=$("resultado");r.hidden=false;const n=info.resultado==="nino";r.textContent=(n?"¡Es niño! · ":"¡Es niña! · ")+(n?C.NOMBRE_NINO:C.NOMBRE_NINA);r.style.background=n?"var(--cel)":"var(--rosa)";r.style.color=n?"#24445a":"#6b3038"}
   if(info)$("rsvpLead").textContent=abierto(info.cierre_rsvp)?"Confírmanos tu asistencia hasta el "+fmtDia(info.cierre_rsvp)+" para preparar todo con cariño.":"";
   rsvpRender();votoRender();msjRender()}
 async function cargar(){
   try{info=await rpc("info_evento",{});if(info&&info.ahora)offset=new Date(info.ahora).getTime()-Date.now()}catch{}
   if(codigo){try{fam=await rpc("mi_familia",{p_codigo:codigo})}catch{fam=null}}
   if(fam){$("cPara").textContent="Para";$("cNom").textContent=fam.nombre;$("eNom").textContent=fam.nombre;const s=$("saludo");s.hidden=false;s.textContent="Hola, "+fam.nombre+" 💛"}
-  pintarTodo()}
+  pintarTodo();if(info&&info.resultado)mostrarRevelado()}
 function iniciar(){
   if(DEMO){const d=document.createElement("div");d.className="demo";d.textContent="Vista previa · los datos no se guardan";document.body.append(d);cargar();return}
   const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js";
   s.onload=()=>{sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false}});cargar();
-    setInterval(async()=>{if(document.hidden)return;try{info=await rpc("info_evento",{});votoRender()}catch{}},15000)};
+    setInterval(async()=>{if(document.hidden)return;try{info=await rpc("info_evento",{});votoRender();if(info&&info.resultado)mostrarRevelado()}catch{}},15000)};
   s.onerror=()=>pintarTodo();document.head.append(s)}
 pintarTodo();iniciar();
 }

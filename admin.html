@@ -22,12 +22,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:820px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 80px}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 80px}
 h1{font:600 clamp(30px,6vw,42px)/1.05 "Cormorant Garamond",serif;margin:0}
 h2{font:600 26px/1.1 "Cormorant Garamond",serif;margin:0 0 12px}
 .sub{color:var(--mut);margin:4px 0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
 .kpi b{display:block;font:600 clamp(28px,6vw,38px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .kpi span{font-size:13px;color:var(--mut)}
@@ -77,7 +77,79 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
 #presenta small{font-size:clamp(16px,2.4vw,24px);color:var(--gold);font-weight:700}
 #presenta .nav{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:10px}
 .demo{background:var(--ink);color:var(--bg);font-size:13px;padding:6px 12px;border-radius:99px;display:inline-block;margin-bottom:12px}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}.g3>:first-child{grid-column:1/-1}}
+/* ---- tablero ---- */
+.dash{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:16px;align-items:start}
+.dash aside{display:grid;gap:14px}
+.dash aside .card{margin:0}
+.kpi.ok b{color:#4f8a4b}.kpi.wait b{color:#b7862a}.kpi.no b{color:#b8574f}
+.hero-num{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
+.hero-num b{font:600 46px/1 "Cormorant Garamond",serif}
+.hero-num span{color:var(--mut);font-size:14px}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}
+.stack i{display:block;height:100%;min-width:0;transition:width .6s}
+.stack i:first-child{border-radius:4px 0 0 4px}.stack i:last-child{border-radius:0 4px 4px 0}
+.c-conf{background:#4f8a4b}.c-inv{background:#d4a23a}.c-pen{background:#b9ad99}.c-no{background:#b8574f}
+.leyenda{display:grid;gap:6px;margin-top:12px}
+.leyenda div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;font-size:14px}
+.leyenda i{width:12px;height:12px;border-radius:3px}
+.leyenda b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.leyenda small{color:var(--mut);font-weight:600}
+.lados{display:grid;gap:12px}
+.lado-row .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.lado-row .lab b{font-weight:800}.lado-row .lab span{color:var(--mut);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip small{font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.chip[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.barra-h{display:grid;gap:10px}
+.fila-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fila-f .lbl{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;min-width:60px}
+.fila-f input,.fila-f select{flex:1 1 200px;width:auto}
+.lista-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.lista-grid .fam{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-left:5px solid var(--line)}
+.lista-grid .fam.confirmado{border-left-color:#4f8a4b}.lista-grid .fam.invitado{border-left-color:#d4a23a}.lista-grid .fam.no{border-left-color:#b8574f}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 10px;color:var(--mut);font-size:14px}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exp .btn{width:100%}
+.mesas-top .mt-nums{display:flex;gap:28px;flex-wrap:wrap}
+.mesas-dash{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+.mesas-dash>.card{margin:0}
+.mesas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.mesa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.mesa.llena{border-color:#4f8a4b}
+.mesa h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:600 22px "Cormorant Garamond",serif}
+.mesa h3 small{font:800 13px "Nunito Sans",sans-serif;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mut)}
+.mesa.llena h3 small{background:#4f8a4b;color:#fff}
+.mesa svg{display:block;width:140px;height:140px;margin:0 auto 8px}
+.mesa ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mesa li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.mesa li:last-child{border-bottom:0}
+.mesa li i{width:10px;height:10px;border-radius:50%}
+.mesa li small{display:block;color:var(--mut);font-size:12px}
+.mesa li button{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.mesa li .ok{color:#4f8a4b;font-weight:800}
+.l-Erick{background:#93b9d1}.l-Leslie{background:#d9a2a9}.l-Ambos{background:#d6b77f}
+.sinf{border-bottom:1px solid var(--line);padding:10px 0}.sinf:last-child{border-bottom:0}
+.sinf .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sinf .cab b{font-size:15px}
+.sinf select{width:auto;min-height:36px;padding:4px 8px;font-size:14px;border-radius:10px}
+.sinp{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 4px 12px;font-size:14px}
+@media(max-width:980px){.mesas-dash{grid-template-columns:1fr}}
+.modal-r{position:fixed;inset:0;z-index:20;background:rgba(40,28,12,.5);display:grid;place-items:center;padding:16px}
+.mr-in{background:var(--card);border-radius:24px;padding:22px;width:min(100%,560px);max-height:92vh;overflow:auto}
+.mr-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.mr-op{border-radius:20px;border:2px solid transparent;padding:22px 12px;cursor:pointer;display:grid;gap:6px;text-align:center;font:inherit;color:#2f261b}
+.mr-op b{font:700 30px/1 "Cormorant Garamond",serif}.mr-op span{font-size:14px;font-weight:700}
+.mr-op.nino{background:#e4eff6;border-color:#a9cbe0}.mr-op.nina{background:#f8e6e8;border-color:#e3aab1}
+.mr-conf{font-size:18px;line-height:1.5}
+#revelar:disabled{background:var(--line);border-color:var(--line);color:var(--mut);opacity:1;cursor:not-allowed}
+#revelar.hecho{background:#4f8a4b;border-color:#4f8a4b}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:10px 0 0;font-weight:600}
+.check input{width:20px;height:20px;min-height:0;flex:none!important}
+.mesa li.empty{display:block;padding:8px 0}
+@media(max-width:980px){.dash{grid-template-columns:1fr}.dash aside{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpi{padding:10px 4px}.kpi b{font-size:28px}.kpi span{font-size:11.5px;line-height:1.25;display:block}.exp .btn{font-size:14px;padding:0 8px}.g3{grid-template-columns:1fr 1fr}.g3>:first-child{grid-column:1/-1}}
 </style>
 <script>document.write('<script src="config.js?t='+Date.now()+'"><\/script>')</script>
 </head>
@@ -97,19 +169,22 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
 
 <section id="vApp" hidden>
   <span class="demo" id="demoTag" hidden>Vista previa con datos de ejemplo</span>
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
     <div><h1>Revelación · Leslie &amp; Erick</h1><p class="sub" id="sub">Martes 8 de diciembre</p></div>
-    <button class="btn sec sm" id="salir" type="button">Salir</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" id="revelar" type="button">🎉 Revelar género</button><button class="btn sec sm" id="salir" type="button">Salir</button></div>
   </div>
   <div class="kpis">
+    <div class="kpi"><b id="kFam">0</b><span>familias</span></div>
     <div class="kpi"><b id="kInv">0</b><span>personas invitadas</span></div>
-    <div class="kpi"><b id="kConf">0</b><span>personas confirmadas</span></div>
-    <div class="kpi"><b id="kPend">0</b><span>familias sin responder</span></div>
+    <div class="kpi ok"><b id="kConf">0</b><span>personas confirmadas</span></div>
+    <div class="kpi wait"><b id="kPend">0</b><span>familias sin responder</span></div>
+    <div class="kpi no"><b id="kNo">0</b><span>familias no asisten</span></div>
     <div class="kpi"><b id="kVis">0</b><span>abrieron su enlace</span></div>
   </div>
 
   <div class="tabs" role="tablist">
     <button role="tab" data-t="invitados" aria-selected="true">Invitados</button>
+    <button role="tab" data-t="mesas" aria-selected="false">Mesas</button>
     <button role="tab" data-t="votos" aria-selected="false">Votos</button>
     <button role="tab" data-t="mensajes" aria-selected="false">Mensajes</button>
     <button role="tab" data-t="ajustes" aria-selected="false">Ajustes</button>
@@ -117,7 +192,42 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
 
   <!-- INVITADOS -->
   <div data-p="invitados">
-    <form class="card" id="fFam" autocomplete="off">
+   <div class="dash">
+    <aside>
+      <section class="card" aria-labelledby="t-resp">
+        <h2 id="t-resp">Respuestas</h2>
+        <div class="hero-num"><b id="pctResp">0%</b><span id="pctTxt">de las familias ya respondió</span></div>
+        <div class="stack" id="stackAll" role="img" aria-label="Personas por estado"></div>
+        <div class="leyenda" id="leyAll"></div>
+      </section>
+      <section class="card" aria-labelledby="t-lados">
+        <h2 id="t-lados">Por lado</h2>
+        <div class="lados" id="lados"></div>
+      </section>
+      <section class="card" aria-labelledby="t-rep">
+        <h2 id="t-rep">Reporte de invitados</h2>
+        <p class="sub" style="margin:0 0 10px">Confirmados, sin responder y no asisten, por familia y con la cantidad de personas.</p>
+        <label for="repTipo">Tipo de PDF</label>
+        <select id="repTipo" style="margin-bottom:10px"><option value="general">Lista general (confirmados, sin responder, no asisten)</option><option value="mesas">Distribución de mesas</option><option value="puerta">Lista para la puerta (con casillas)</option></select>
+        <div class="exp">
+          <button class="btn" type="button" id="pdfBaja">Descargar PDF</button>
+          <button class="btn sec" type="button" id="pdfComp" hidden>Compartir PDF</button>
+          <a class="btn wa" id="repWa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button class="btn sec" type="button" id="repCopia">Copiar texto</button>
+        </div>
+        <label class="check"><input type="checkbox" id="repInt" checked> Incluir nombres de integrantes</label>
+      </section>
+    </aside>
+    <div class="principal">
+      <div class="card barra-h">
+        <div class="fila-f"><span class="lbl">Estado</span><div class="chips" id="chEst"></div></div>
+        <div class="fila-f"><span class="lbl">Lado</span><div class="chips" id="chLado"></div></div>
+        <div class="fila-f"><span class="lbl">Buscar</span><input id="q" type="search" placeholder="Nombre de familia o integrante…" aria-label="Buscar">
+          <select id="orden" aria-label="Ordenar"><option value="rec">Más recientes</option><option value="nom">Nombre A-Z</option><option value="per">Más personas</option></select></div>
+        <div class="fila-f"><span class="lbl">Enviar</span><select id="plantilla" aria-label="Mensaje de WhatsApp"><option value="inv">WhatsApp: invitación</option><option value="rec">WhatsApp: pedir confirmación</option><option value="dia">WhatsApp: recordatorio del día</option></select>
+          <button class="btn sec" type="button" id="nuevaFam">+ Agregar familia</button></div>
+      </div>
+    <form class="card" id="fFam" autocomplete="off" hidden>
       <h2 id="fTit">Agregar familia o grupo</h2>
       <div class="g3">
         <div><label for="fNom">Nombre (como lo verán en la invitación)</label><input id="fNom" maxlength="80" required placeholder="Familia Quispe"></div>
@@ -137,18 +247,29 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
         <div class="acc"><button class="btn" type="button" id="impOk">Importar</button></div>
       </div>
     </form>
+      <div class="res"><span id="resTxt"></span></div>
+      <div id="lista" class="lista-grid"><p class="empty">Cargando…</p></div>
+    </div>
+   </div>
+  </div>
 
-    <div class="card">
-      <div class="filtros">
-        <select id="qLado" aria-label="Filtrar por lado"><option value="">Todos</option><option>Erick</option><option>Leslie</option><option>Ambos</option></select>
-        <select id="qEst" aria-label="Filtrar por estado"><option value="">Cualquier estado</option><option value="pendiente">Por invitar</option><option value="invitado">Invitado</option><option value="confirmado">Confirmado</option><option value="no">No asiste</option></select>
-        <input id="q" type="search" placeholder="Buscar…" aria-label="Buscar">
+  <!-- MESAS -->
+  <div data-p="mesas" hidden>
+    <div class="card mesas-top">
+      <div class="mt-nums">
+        <div class="hero-num"><b id="mAsig">0</b><span id="mAsigTxt">personas con mesa</span></div>
+        <div class="hero-num"><b id="mLleg">0</b><span id="mLlegTxt">llegaron al evento</span></div>
       </div>
-      <div class="filtros">
-        <select id="plantilla" aria-label="Mensaje de WhatsApp"><option value="inv">WhatsApp: invitación</option><option value="rec">WhatsApp: pedir confirmación</option><option value="dia">WhatsApp: recordatorio del día</option></select>
-        <button class="btn sec sm" type="button" id="copiarTodo">Copiar resumen</button>
+      <div class="fila-f">
+        <label class="check" style="margin:0"><input type="checkbox" id="mIncl"> Incluir familias que aún no responden</label>
+        <button class="btn" type="button" id="mAuto">Ubicar automáticamente</button>
+        <button class="btn sec" type="button" id="mVaciar">Vaciar mesas</button>
       </div>
-      <div id="lista"><p class="empty">Cargando…</p></div>
+      <p class="sub" style="margin:10px 0 0">"Ubicar automáticamente" solo acomoda a quienes no tienen mesa y trata de dejar a cada familia junta.</p>
+    </div>
+    <div class="mesas-dash">
+      <section class="card" aria-labelledby="t-sin"><h2 id="t-sin">Sin mesa</h2><div id="mSin"></div></section>
+      <div class="mesas-grid" id="mGrid"></div>
     </div>
   </div>
 
@@ -180,6 +301,10 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
       <div><label for="aMsj">Cierre de mensajes</label><input id="aMsj" type="datetime-local"></div>
       <div><label for="aVot">Cierre de votación</label><input id="aVot" type="datetime-local"></div>
       <div><label for="aMax">Votos por familia</label><input id="aMax" type="number" min="1" max="10"></div>
+      <div><label for="aMesas">Número de mesas</label><input id="aMesas" type="number" min="1" max="40" inputmode="numeric"></div>
+      <div><label for="aSillas">Sillas por mesa</label><input id="aSillas" type="number" min="1" max="20" inputmode="numeric"></div>
+      <div><label for="aPin">PIN para la puerta (4 a 8 números)</label><input id="aPin" inputmode="numeric" maxlength="8" placeholder="ej. 482915" autocomplete="off"></div>
+      <div><label>Página de la puerta</label><p style="margin:6px 0 0"><a id="linkPuerta" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;overflow-wrap:anywhere"></a></p></div>
       <div><label for="aRes">Resultado (mostrar en la invitación)</label><select id="aRes"><option value="">Aún no</option><option value="nino">¡Es niño!</option><option value="nina">¡Es niña!</option></select></div>
     </div>
     <div class="acc"><button class="btn" type="submit">Guardar ajustes</button></div>
@@ -191,11 +316,30 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{out
   <div><p id="pTxt"></p><small id="pAut"></small></div>
   <div class="nav"><button class="btn sec" id="pPrev" type="button">Anterior</button><button class="btn" id="pNext" type="button">Siguiente</button><button class="btn sec" id="pClose" type="button">Cerrar</button></div>
 </div>
+<div id="mRev" class="modal-r" hidden role="dialog" aria-modal="true" aria-labelledby="mrT">
+  <div class="mr-in">
+    <h2 id="mrT">Revelar el género</h2>
+    <div id="mrPaso1">
+      <p class="sub">Al revelar se cierran la votación, las confirmaciones y los mensajes, y todos los invitados verán el resultado al abrir su enlace.</p>
+      <div class="mr-ops"><button type="button" class="mr-op nino" data-g="nino"><b>¡Es niño!</b><span id="mrNino"></span></button>
+        <button type="button" class="mr-op nina" data-g="nina"><b>¡Es niña!</b><span id="mrNina"></span></button></div>
+    </div>
+    <div id="mrPaso2" hidden>
+      <p class="mr-conf" id="mrTxt"></p>
+      <div class="acc"><button class="btn" type="button" id="mrSi">Sí, revelar a todos</button><button class="btn sec" type="button" id="mrNo">Volver</button></div>
+    </div>
+    <div id="mrHecho" hidden>
+      <p class="mr-conf" id="mrHechoTxt"></p>
+      <div class="acc"><button class="btn sec" type="button" id="mrDeshacer">Deshacer (ocultar resultado)</button></div>
+    </div>
+    <div class="acc" style="justify-content:flex-end"><button class="btn sec sm" type="button" id="mrCerrar">Cerrar</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const C=Object.assign({PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",LUGAR:""},window.CONFIG||{});
+const C=Object.assign({REVELAR_DESDE:"2026-12-08T18:30:00-05:00",NOMBRE_NINO:"Santiago Emilia Alfaro Gomez",NOMBRE_NINA:"Naela Alessia Alfaro Gomez",PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"4:00 p. m.",LUGAR:""},window.CONFIG||{});
 const $=id=>document.getElementById(id);
 const DEMO=!C.SUPABASE_URL||!C.SUPABASE_KEY;
 let sb=null,F=[],V=[],M=[],A=null,editId=null,tab="invitados";
@@ -222,10 +366,10 @@ function textoWA(f,tipo){
 const DEMO_F=[["Familia Gómez Chávez","Erick",6,0,"confirmado",5,0],["Tio Beto y Jenny","Erick",2,1,"invitado"],["Steven y familia","Erick",3,1,"pendiente"],["Tía Teresa","Erick",1,0,"no"],["Familia Rojas","Leslie",4,2,"confirmado",4,2]]
   .map((r,i)=>({id:"d"+i,codigo:"AB"+(1000+i),nombre:r[0],lado:r[1],adultos:r[2],ninos:r[3],estado:r[4],conf_adultos:r[5]||0,conf_ninos:r[6]||0,tel:i%2?"987654321":"",nota:i===0?"Llegamos 4:30":"",visto_en:i<3?new Date().toISOString():null,creado:new Date().toISOString()}));
 const db={
-  async todo(){if(DEMO){F=F.length?F:DEMO_F;F.forEach((f,i)=>{if(!f.integrantes)f.integrantes=i===0?["Carlos","Rosa","Pedro"]:i===4?["Luis","Ana"]:[]});
+  async todo(){if(DEMO){F=F.length?F:DEMO_F;F.forEach((f,i)=>{if(!f.mesas)f.mesas=i===0?{Carlos:1,Rosa:1}:{};if(!f.llegadas)f.llegadas=i===0?{Carlos:new Date().toISOString()}:{};if(!f.integrantes)f.integrantes=i===0?["Carlos","Rosa","Pedro"]:i===4?["Luis","Ana"]:[]});
       V=V.length?V:[{familia_id:"d0",persona:"Carlos",voto:"nina",cambios:0,creado:new Date().toISOString()},{familia_id:"d0",persona:"Rosa",voto:"nino",cambios:1,creado:new Date().toISOString()},{familia_id:"d4",persona:"Ana",voto:"nina",cambios:0,creado:new Date().toISOString()}];
       M=M.length?M:[{id:1,familia_id:"d0",autor:"Familia Gómez",texto:"Que llegue sanito y lleno de amor. ¡Los queremos!",creado:new Date().toISOString()}];
-      A=A||{evento_inicio:"2026-12-08T21:00:00Z",cierre_rsvp:"2026-12-07T04:59:00Z",cierre_mensajes:"2026-12-07T21:00:00Z",cierre_votos:"2026-12-08T23:00:00Z",max_votos:2,resultado:null};return}
+      A=A||{num_mesas:8,sillas_mesa:8,pin_puerta:"",evento_inicio:"2026-12-08T20:30:00Z",cierre_rsvp:"2026-12-07T04:59:00Z",cierre_mensajes:"2026-12-07T21:00:00Z",cierre_votos:"2026-12-08T23:00:00Z",max_votos:2,resultado:null};return}
     const [a,b,c,d]=await Promise.all([sb.from("familias").select("*").order("creado",{ascending:false}),sb.from("votos").select("*"),sb.from("mensajes").select("*").order("creado",{ascending:false}),sb.from("ajustes").select("*").eq("id",1).maybeSingle()]);
     for(const r of [a,b,c,d])if(r.error)throw r.error;F=a.data;V=b.data;M=c.data;A=d.data},
   async ins(rows){if(DEMO){for(const r of rows)F.unshift({id:"d"+Math.random(),codigo:Math.random().toString(36).slice(2,8).toUpperCase(),estado:"pendiente",integrantes:[],conf_adultos:0,conf_ninos:0,nota:"",visto_en:null,creado:new Date().toISOString(),...r});return}
@@ -239,21 +383,24 @@ async function hacer(fn,ok){try{await fn();if(ok)toast(ok);await recargar()}catc
 /* ---------- pintar ---------- */
 function pintar(){
   const act=F.filter(f=>f.estado!=="no");
+  $("kFam").textContent=F.length;$("kNo").textContent=F.filter(f=>f.estado==="no").length;
   $("kInv").textContent=act.reduce((s,f)=>s+f.adultos+f.ninos,0);
   $("kConf").textContent=F.reduce((s,f)=>s+(f.estado==="confirmado"?f.conf_adultos+f.conf_ninos:0),0);
   $("kPend").textContent=F.filter(f=>f.estado==="pendiente"||f.estado==="invitado").length;
   $("kVis").textContent=F.filter(f=>f.visto_en).length+" / "+F.length;
   $("sub").textContent=C.FECHA_TEXTO+" · "+C.HORA_TEXTO+" · "+F.length+" familias";
-  lista();votos();mensajes();ajustes()}
+  graficos();chips();lista();mesasRender();votos();mensajes();ajustes();prepWa();revEstado()}
 
 function lista(){
   const box=$("lista");box.textContent="";
-  const ql=$("qLado").value,qe=$("qEst").value,q=$("q").value.trim().toLowerCase();
-  const vs=F.filter(f=>(!ql||f.lado===ql)&&(!qe||f.estado===qe)&&(!q||f.nombre.toLowerCase().includes(q)));
+  const q=$("q").value.trim().toLowerCase();
+  const vs=F.filter(f=>(!fLado||f.lado===fLado)&&(!fEst||grupo(f)===fEst||f.estado===fEst)&&(!q||f.nombre.toLowerCase().includes(q)||(f.integrantes||[]).some(x=>x.toLowerCase().includes(q))));
+  const o=$("orden").value;vs.sort(o==="nom"?(x,y)=>x.nombre.localeCompare(y.nombre,"es"):o==="per"?(x,y)=>pers(y)-pers(x):(x,y)=>String(y.creado).localeCompare(String(x.creado)));
+  $("resTxt").textContent=vs.length+(vs.length===1?" familia":" familias")+" · "+vs.reduce((t,f)=>t+pers(f),0)+" personas";
   if(!vs.length){box.append(el("p","empty",F.length?"Nadie coincide con el filtro.":"Aún no hay familias. Agrega la primera arriba."));return}
   const vot={};for(const v of V)(vot[v.familia_id]=vot[v.familia_id]||[]).push(v);
   for(const f of vs){
-    const d=el("div","fam"),top=el("div","top"),nn=el("div","n");
+    const d=el("div","fam "+f.estado),top=el("div","top"),nn=el("div","n");
     nn.append(el("strong",null,f.nombre),el("span","meta",(f.lado==="Ambos"?"De ambos":"De "+f.lado)+" · invitados: "+f.adultos+" adulto"+(f.adultos===1?"":"s")+(f.ninos?", "+f.ninos+" niño"+(f.ninos===1?"":"s"):"")+" · código "+f.codigo));
     const es=el("button","est "+f.estado,EST[f.estado]);es.type="button";es.title="Cambiar estado";
     es.onclick=()=>{const i=ORDEN.indexOf(f.estado);hacer(()=>db.upd(f.id,{estado:ORDEN[(i+1)%4]}))};
@@ -261,6 +408,8 @@ function lista(){
     const tg=el("div","tags");
     if(f.estado==="confirmado")tg.append(el("span","tag","Vienen "+(f.conf_adultos+f.conf_ninos)+(f.conf_ninos?" ("+f.conf_ninos+" niños)":"")));
     tg.append(el("span","tag",f.visto_en?"Abrió el enlace "+corta(f.visto_en):"Aún no abre el enlace"));
+    {const ps=personas(f),ms=[...new Set(ps.map(p=>(f.mesas||{})[p]).filter(Boolean))].sort((a,b)=>a-b),ll=ps.filter(p=>(f.llegadas||{})[p]).length;
+     if(ms.length)tg.append(el("span","tag","Mesa "+ms.join(", ")));if(ll)tg.append(el("span","tag","Llegaron "+ll+"/"+ps.length))}
     const ints=f.integrantes||[];
     if(ints.length){for(const pn of ints){const v=(vot[f.id]||[]).find(x=>(x.persona||"").toLowerCase()===pn.toLowerCase());tg.append(el("span","tag "+(v?v.voto:""),pn+": "+(v?(v.voto==="nino"?"niño":"niña"):"sin votar")))}}
     else tg.append(el("span","tag","Sin integrantes: la familia los escribirá"));
@@ -287,13 +436,169 @@ function mensajes(){const b=$("msjs");b.textContent="";if(!M.length){b.append(el
   for(const m of M){const d=el("div","msj");d.append(el("p",null,m.texto),el("small",null,m.autor+" · "+corta(m.creado)));b.append(d)}}
 
 function ajustes(){if(!A||document.activeElement&&document.activeElement.closest("#fAj"))return;
-  $("aIni").value=lima(A.evento_inicio);$("aRsvp").value=lima(A.cierre_rsvp);$("aMsj").value=lima(A.cierre_mensajes);$("aVot").value=lima(A.cierre_votos);$("aMax").value=A.max_votos;$("aRes").value=A.resultado||""}
+  $("aIni").value=lima(A.evento_inicio);$("aRsvp").value=lima(A.cierre_rsvp);$("aMsj").value=lima(A.cierre_mensajes);$("aVot").value=lima(A.cierre_votos);$("aMax").value=A.max_votos;$("aRes").value=A.resultado||"";
+  $("aMesas").value=A.num_mesas||8;$("aSillas").value=A.sillas_mesa||8;$("aPin").value=A.pin_puerta||"";const lp=base()+"puerta.html";$("linkPuerta").href=lp;$("linkPuerta").textContent=lp}
+
+/* ---------- grupos, gráficos y filtros ---------- */
+let fEst="",fLado="";
+const grupo=f=>f.estado==="confirmado"?"conf":f.estado==="no"?"no":f.estado==="invitado"?"inv":"pen";
+const pers=f=>f.estado==="confirmado"&&(f.conf_adultos+f.conf_ninos)>0?f.conf_adultos+f.conf_ninos:(f.adultos||0)+(f.ninos||0);
+const GR=[["conf","Confirmados","c-conf","#4f8a4b"],["inv","Invitados sin respuesta","c-inv","#d4a23a"],["pen","Por invitar","c-pen","#b9ad99"],["no","No asisten","c-no","#b8574f"]];
+function cuenta(lista){const r={};for(const [k] of GR)r[k]={fam:0,per:0};for(const f of lista){const g=grupo(f);r[g].fam++;r[g].per+=pers(f)}return r}
+function barra(box,c,tot){box.textContent="";for(const [k,lab,cls] of GR){if(!c[k].per)continue;const i=el("i",cls);i.style.width=(c[k].per/tot*100)+"%";i.title=lab+": "+c[k].per+" personas ("+c[k].fam+" familias)";box.append(i)}}
+function graficos(){
+  const c=cuenta(F),tot=F.reduce((t,f)=>t+pers(f),0)||1,resp=c.conf.fam+c.no.fam;
+  $("pctResp").textContent=(F.length?Math.round(resp/F.length*100):0)+"%";$("pctTxt").textContent="de las familias ya respondió ("+resp+" de "+F.length+")";
+  barra($("stackAll"),c,tot);
+  const ly=$("leyAll");ly.textContent="";
+  for(const [k,lab,cls] of GR){const d=el("div");d.append(el("i",cls),el("span",null,lab));const b=el("b",null,c[k].per+" pers. ");b.append(el("small",null,"· "+c[k].fam+" fam."));d.append(b);ly.append(d)}
+  const L=$("lados");L.textContent="";
+  for(const lado of ["Erick","Leslie","Ambos"]){const fs=F.filter(f=>f.lado===lado);if(!fs.length)continue;const cc=cuenta(fs),tt=fs.reduce((t,f)=>t+pers(f),0)||1;
+    const r=el("div","lado-row"),lb=el("div","lab");lb.append(el("b",null,lado==="Ambos"?"De ambos":"De "+lado),el("span",null,cc.conf.per+" de "+fs.reduce((t,f)=>t+pers(f),0)+" confirmadas"));
+    const st=el("div","stack");barra(st,cc,tt);r.append(lb,st);L.append(r)}}
+function chips(){
+  const c=cuenta(F);const E=[["","Todos",F.length,null],["pen","Por invitar",c.pen.fam,"#b9ad99"],["inv","Sin respuesta",c.inv.fam,"#d4a23a"],["conf","Confirmados",c.conf.fam,"#4f8a4b"],["no","No asisten",c.no.fam,"#b8574f"]];
+  const ce=$("chEst");ce.textContent="";for(const [k,lab,num,col] of E){const b=el("button","chip");b.type="button";b.setAttribute("aria-pressed",String(fEst===k));
+    if(col){const i=el("i");i.style.background=col;b.append(i)}b.append(lab+" ");b.append(el("small",null,String(num)));b.onclick=()=>{fEst=k;chips();lista()};ce.append(b)}
+  const cl=$("chLado");cl.textContent="";for(const k of ["","Erick","Leslie","Ambos"]){const num=k?F.filter(f=>f.lado===k).length:F.length;if(k&&!num)continue;
+    const b=el("button","chip");b.type="button";b.setAttribute("aria-pressed",String(fLado===k));b.append((k||"Todos")+" ");b.append(el("small",null,String(num)));b.onclick=()=>{fLado=k;chips();lista()};cl.append(b)}}
+
+/* ---------- mesas ---------- */
+const etq=(p,f)=>p.endsWith(" · "+f.nombre)?p.slice(0,-(" · "+f.nombre).length):p;
+function personas(f){const ints=(f.integrantes||[]).slice(),base=ints.length,nn=Math.max(pers(f),base);for(let i=base;i<nn;i++)ints.push("Acompañante "+(i-base+1)+" · "+f.nombre);return ints}
+const NM=()=>Math.max(1,(A&&A.num_mesas)||8),NS=()=>Math.max(1,(A&&A.sillas_mesa)||8);
+const enAlcance=f=>f.estado==="confirmado"||($("mIncl").checked&&f.estado!=="no");
+function ocupacion(){const oc={};for(let m=1;m<=NM();m++)oc[m]=[];
+  for(const f of F){const ps=personas(f),mm=f.mesas||{};for(const p of ps){const m=mm[p];if(m&&oc[m])oc[m].push({f,p})}}return oc}
+async function guardarMesas(cambios,ok){try{for(const [id,m] of cambios)await db.upd(id,{mesas:m});if(ok)toast(ok)}catch(e){toast("No se pudo guardar: "+(e.message||e))}await recargar()}
+function selMesa(oc,necesita,etq){const s=el("select");s.append(new Option(etq,""));for(let m=1;m<=NM();m++){const libres=NS()-oc[m].length;const o=new Option("Mesa "+m+" · "+libres+(libres===1?" libre":" libres"),m);o.disabled=libres<necesita;s.append(o)}return s}
+function mesasRender(){
+  const oc=ocupacion(),alc=F.filter(enAlcance);let tot=0,asig=0,lleg=0,totLl=0;
+  for(const f of F){const ps=personas(f);if(f.estado!=="no"){totLl+=ps.length;lleg+=ps.filter(p=>(f.llegadas||{})[p]).length}}
+  for(const f of alc){const ps=personas(f);tot+=ps.length;asig+=ps.filter(p=>oc[(f.mesas||{})[p]]).length}
+  $("mAsig").textContent=asig+" / "+tot;$("mAsigTxt").textContent="personas "+($("mIncl").checked?"invitadas":"confirmadas")+" con mesa · "+NM()+" mesas de "+NS();
+  $("mLleg").textContent=lleg+" / "+totLl;
+  // sin mesa
+  const sin=$("mSin");sin.textContent="";let hay=0;
+  for(const f of alc.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"))){const mm=f.mesas||{};const libres=personas(f).filter(p=>!oc[mm[p]]);if(!libres.length)continue;hay++;
+    const d=el("div","sinf"),cab=el("div","cab");const nm=el("b",null,f.nombre+" ");nm.append(el("small",null,"("+libres.length+")"));
+    const sf=selMesa(oc,libres.length,"Toda la familia →");sf.setAttribute("aria-label","Mesa para toda la familia "+f.nombre);
+    sf.onchange=()=>{const m=+sf.value;if(!m)return;const nmz={...mm};libres.forEach(p=>nmz[p]=m);guardarMesas([[f.id,nmz]],f.nombre+" → Mesa "+m)};
+    cab.append(nm,sf);d.append(cab);
+    for(const p of libres){const r=el("div","sinp");r.append(el("span",null,etq(p,f)));const sp=selMesa(oc,1,"Mesa…");sp.setAttribute("aria-label","Mesa para "+p);
+      sp.onchange=()=>{const m=+sp.value;if(!m)return;guardarMesas([[f.id,{...mm,[p]:m}]],p+" → Mesa "+m)};r.append(sp);d.append(r)}
+    sin.append(d)}
+  if(!hay)sin.append(el("p","empty","¡Todos tienen mesa! 🎉"));
+  // mesas
+  const g=$("mGrid");g.textContent="";
+  for(let m=1;m<=NM();m++){const lista=oc[m],c=el("div","mesa"+(lista.length>=NS()?" llena":""));const h=el("h3",null,"Mesa "+m+" ");h.append(el("small",null,lista.length+"/"+NS()));
+    const S=NS(),R=52,cx=70,cy=70;let svg=`<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="34" fill="#f3e6cf" stroke="#c9a86c" stroke-width="2"/><text x="70" y="78" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="24" fill="#6b5636">${m}</text>`;
+    for(let i=0;i<S;i++){const a=-Math.PI/2+i*2*Math.PI/S,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),o=lista[i];const col=o?({Erick:"#93b9d1",Leslie:"#d9a2a9",Ambos:"#d6b77f"}[o.f.lado]||"#d6b77f"):"none";
+      svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${col}" stroke="${o?"#fff":"#c9b28a"}" stroke-width="2" ${o?"":'stroke-dasharray="3 3"'}/>`;
+      if(o&&(o.f.llegadas||{})[o.p])svg+=`<path d="M${(x-4).toFixed(1)} ${y.toFixed(1)}l3 3 5-6" fill="none" stroke="#2f5f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`}
+    svg+="</svg>";c.append(h);c.insertAdjacentHTML("beforeend",svg);
+    const ul=el("ul");for(const o of lista){const li=el("li");li.append(el("i","l-"+o.f.lado));const t=el("span",null,etq(o.p,o.f));t.append(el("small",null,o.f.nombre+((o.f.llegadas||{})[o.p]?" · llegó ✓":"")));li.append(t);
+      const x=el("button",null,"✕");x.type="button";x.title="Quitar de la mesa";x.setAttribute("aria-label","Quitar a "+o.p+" de la mesa "+m);
+      x.onclick=()=>{const nmz={...(o.f.mesas||{})};delete nmz[o.p];guardarMesas([[o.f.id,nmz]])};li.append(x);ul.append(li)}
+    if(!lista.length)ul.append(el("li","empty","Mesa libre"));c.append(ul);g.append(c)}}
+$("mIncl").addEventListener("change",mesasRender);
+$("mAuto").onclick=()=>{const oc=ocupacion(),libre={};for(let m=1;m<=NM();m++)libre[m]=NS()-oc[m].length;const cambios=[];let sinLugar=0;
+  const fams=F.filter(enAlcance).map(f=>({f,ps:personas(f).filter(p=>!oc[(f.mesas||{})[p]])})).filter(x=>x.ps.length).sort((a,b)=>b.ps.length-a.ps.length);
+  for(const {f,ps} of fams){const mm={...(f.mesas||{})};let pend=ps.slice();
+    const fit=Object.keys(libre).map(Number).filter(m=>libre[m]>=pend.length).sort((a,b)=>libre[a]-libre[b])[0];
+    if(fit){pend.forEach(p=>mm[p]=fit);libre[fit]-=pend.length;pend=[]}
+    else for(const m of Object.keys(libre).map(Number).sort((a,b)=>libre[b]-libre[a])){while(pend.length&&libre[m]>0){mm[pend.shift()]=m;libre[m]--}}
+    sinLugar+=pend.length;cambios.push([f.id,mm])}
+  if(!cambios.length){toast("No hay nadie por ubicar");return}
+  guardarMesas(cambios,sinLugar?"Ubicados. Faltaron "+sinLugar+" sillas: agrega mesas en Ajustes":"Todos ubicados en sus mesas")};
+$("mVaciar").onclick=()=>{const b=$("mVaciar");if(!b.dataset.ok){b.dataset.ok=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{delete b.dataset.ok;b.textContent="Vaciar mesas"},3000);return}
+  delete b.dataset.ok;b.textContent="Vaciar mesas";guardarMesas(F.filter(f=>Object.keys(f.mesas||{}).length).map(f=>[f.id,{}]),"Mesas vaciadas")};
+
+/* ---------- reporte: datos, texto WhatsApp y PDF ---------- */
+const limpio=t=>String(t||"").replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+const ahoraTxt=()=>new Date().toLocaleString("es-PE",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit",timeZone:"America/Lima"});
+function datosRep(){const by=k=>F.filter(f=>grupo(f)===k).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+  return {conf:by("conf"),sin:[...by("inv"),...by("pen")].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")),no:by("no"),c:cuenta(F)}}
+function textoRep(){const d=datosRep(),conInt=$("repInt").checked,c=d.c,sinP=c.inv.per+c.pen.per,sinF=c.inv.fam+c.pen.fam;
+  const linea=(f,i)=>`${i+1}. ${f.nombre} (${f.lado}) — ${pers(f)} ${pers(f)===1?"persona":"personas"}`+(conInt&&(f.integrantes||[]).length?`\n    ${f.integrantes.join(", ")}`:"");
+  let t=`*Revelación de género · ${C.PAPAS}*\n${C.FECHA_TEXTO} · ${C.HORA_TEXTO}${C.LUGAR?" · "+C.LUGAR:""}\n_Reporte al ${ahoraTxt()}_\n\n`;
+  t+=`✅ Confirmados: *${c.conf.per} personas* (${c.conf.fam} familias)\n⏳ Sin responder: *${sinP} personas* (${sinF} familias)\n❌ No asisten: *${c.no.per} personas* (${c.no.fam} familias)\n👥 Total: ${F.reduce((x,f)=>x+pers(f),0)} personas · ${F.length} familias\n`;
+  if(d.conf.length)t+=`\n*✅ CONFIRMADOS (${c.conf.per})*\n`+d.conf.map(linea).join("\n")+"\n";
+  if(d.sin.length)t+=`\n*⏳ SIN RESPONDER (${sinP})*\n`+d.sin.map(linea).join("\n")+"\n";
+  if(d.no.length)t+=`\n*❌ NO ASISTEN (${c.no.per})*\n`+d.no.map(linea).join("\n")+"\n";
+  return t}
+function prepWa(){try{$("repWa").href="https://wa.me/?text="+encodeURIComponent(textoRep())}catch{}}
+$("repInt").addEventListener("change",prepWa);
+$("repWa").addEventListener("click",()=>prepWa());
+$("repCopia").onclick=async()=>{try{await navigator.clipboard.writeText(textoRep());toast("Reporte copiado. Pégalo en WhatsApp.")}catch{toast("No se pudo copiar")}};
+let pdfLib=null;
+function cargarPdf(){if(pdfLib)return pdfLib;pdfLib=new Promise((ok,no)=>{const a=document.createElement("script");a.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";
+  a.onload=()=>{const b=document.createElement("script");b.src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js";b.onload=()=>ok(window.jspdf.jsPDF);b.onerror=no;document.head.append(b)};
+  a.onerror=no;document.head.append(a)});pdfLib.catch(()=>{pdfLib=null});return pdfLib}
+const ORO=[184,149,90],TX=[47,38,27],MU=[125,108,85],VERDE=[63,127,59],AMB=[176,128,32],ROJO=[178,80,72],CREMA=[246,239,227];
+function encabezado(doc,titulo,sub){const W=doc.internal.pageSize.getWidth(),M=44;
+  doc.setFillColor(...CREMA);doc.rect(0,0,W,104,"F");doc.setFillColor(...ORO);doc.rect(0,104,W,3,"F");
+  doc.setTextColor(...TX);doc.setFont("helvetica","bold");doc.setFontSize(24);doc.text(limpio(titulo),M,48);
+  doc.setFont("helvetica","normal");doc.setFontSize(12.5);doc.text(limpio(sub||("Revelación de género · "+C.PAPAS)),M,70);
+  doc.setFontSize(10.5);doc.setTextColor(...MU);doc.text(limpio(C.FECHA_TEXTO+", "+C.HORA_TEXTO+(C.LUGAR?"  ·  "+C.LUGAR:"")+"   ·   Actualizado: "+ahoraTxt()),M,90);return 132}
+function pies(doc){const np=doc.internal.getNumberOfPages(),H=doc.internal.pageSize.getHeight();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MU);doc.text(limpio("Revelación de género · "+C.PAPAS+"   ·   página "+i+" de "+np),44,H-22)}}
+const mesasDe=f=>[...new Set(personas(f).map(p=>(f.mesas||{})[p]).filter(Boolean))].sort((a,b)=>a-b).join(", ")||"—";
+const pp=v=>v+(v===1?" persona":" personas");
+function pdfGeneral(doc){const d=datosRep(),c=d.c,conInt=$("repInt").checked,W=doc.internal.pageSize.getWidth(),M=44;let y=encabezado(doc,"Lista de invitados");
+  const sinP=c.inv.per+c.pen.per,sinF=c.inv.fam+c.pen.fam;
+  const cards=[["CONFIRMADOS",c.conf.per,c.conf.fam,VERDE],["SIN RESPONDER",sinP,sinF,AMB],["NO ASISTEN",c.no.per,c.no.fam,ROJO]];const cw=(W-2*M-24)/3;
+  cards.forEach(([lab,p,fm,col],i)=>{const x=M+i*(cw+12);doc.setDrawColor(...col);doc.setLineWidth(1.5);doc.setFillColor(255,255,255);doc.roundedRect(x,y,cw,78,10,10,"FD");
+    doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(...col);doc.text(lab,x+14,y+22);doc.setFontSize(30);doc.text(String(p),x+14,y+56);
+    const tw=doc.getTextWidth(String(p));doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(...TX);doc.text((p===1?"persona":"personas"),x+20+tw,y+56);
+    doc.setTextColor(...MU);doc.setFontSize(10);doc.text(fm+(fm===1?" familia":" familias"),x+14,y+70)});
+  y+=96;doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(...TX);doc.text(limpio("Total invitados: "+pp(F.reduce((x,f)=>x+pers(f),0))+" en "+F.length+" familias"),M,y);y+=10;
+  const sec=(titulo,lista,col,extra)=>{if(!lista.length)return;y=(doc.lastAutoTable&&doc.lastAutoTable.finalY>y?doc.lastAutoTable.finalY:y)+30;if(y>720){doc.addPage();y=60}
+    doc.setFillColor(...col);doc.roundedRect(M,y-16,W-2*M,26,6,6,"F");doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(255,255,255);doc.text(limpio(titulo),M+12,y+2);
+    const head=["#","Familia","Personas","Mesa"].concat(extra?[extra]:[]).concat(conInt?["Integrantes"]:[]);
+    const body=lista.map((f,i)=>{const r=[i+1,limpio(f.nombre)+"\n"+(f.lado==="Ambos"?"De ambos":"De "+f.lado),pers(f),mesasDe(f)];if(extra)r.push(f.visto_en?"Sí":"No");if(conInt)r.push(limpio((f.integrantes||[]).join(", "))||"—");return r});
+    doc.autoTable({startY:y+16,head:[head],body,foot:[["","Total",{content:lista.reduce((t,f)=>t+pers(f),0),styles:{halign:"center"}},""].concat(extra?[""]:[]).concat(conInt?[""]:[])],theme:"plain",margin:{left:M,right:M},
+      styles:{fontSize:11,textColor:TX,cellPadding:{top:7,bottom:7,left:6,right:6},valign:"middle",lineColor:[232,220,199],lineWidth:{bottom:.6}},
+      headStyles:{fontStyle:"bold",textColor:MU,fontSize:9.5},footStyles:{fontStyle:"bold",fillColor:CREMA,fontSize:11.5},
+      columnStyles:{0:{cellWidth:24,halign:"right",textColor:MU},1:{cellWidth:conInt?150:230,fontStyle:"bold"},2:{cellWidth:58,halign:"center",fontStyle:"bold",fontSize:13},3:{cellWidth:44,halign:"center"}},
+      didParseCell:h=>{if(h.section==="body"&&h.column.index===1){h.cell.styles.fontStyle="bold"}}})};
+  sec("CONFIRMADOS · "+pp(c.conf.per),d.conf,VERDE,null);
+  sec("SIN RESPONDER · "+pp(sinP),d.sin,AMB,"Abrió");
+  sec("NO ASISTEN · "+pp(c.no.per),d.no,ROJO,null)}
+function pdfMesas(doc){const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=44,oc=ocupacion();let y=encabezado(doc,"Distribución de mesas",NM()+" mesas de "+NS()+" sillas · "+C.PAPAS);
+  const cols=2,gap=14,bw=(W-2*M-gap)/cols,bh=28+NS()*17+14;let i=0;
+  for(let m=1;m<=NM();m++){const col=i%cols;if(col===0&&i>0)y+=bh+gap;if(y+bh>H-40){doc.addPage();y=50}const x=M+col*(bw+gap);i++;
+    const lista=oc[m];doc.setDrawColor(...ORO);doc.setLineWidth(1.2);doc.setFillColor(255,255,255);doc.roundedRect(x,y,bw,bh,10,10,"FD");
+    doc.setFillColor(...CREMA);doc.roundedRect(x,y,bw,26,10,10,"F");doc.rect(x,y+14,bw,12,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(...TX);doc.text("Mesa "+m,x+12,y+18);doc.setFontSize(10);doc.setTextColor(...MU);doc.text(lista.length+" / "+NS(),x+bw-12,y+18,{align:"right"});
+    for(let k=0;k<NS();k++){const yy=y+44+k*17,o=lista[k];doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MU);doc.text(String(k+1),x+14,yy,{align:"right"});
+      if(o){doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...TX);const nm=limpio(etq(o.p,o.f));doc.text(nm,x+22,yy);const nw=doc.getTextWidth(nm);
+        doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MU);doc.text(doc.splitTextToSize(limpio(o.f.nombre),bw-40-nw)[0]||"",x+28+nw,yy)}
+      else{doc.setDrawColor(225,214,194);doc.setLineWidth(.6);doc.line(x+22,yy+2,x+bw-14,yy+2)}}}
+  y+=bh+28;const sin=[];for(const f of F.filter(f=>f.estado==="confirmado")){for(const p of personas(f))if(!oc[(f.mesas||{})[p]])sin.push([limpio(etq(p,f)),limpio(f.nombre)])}
+  if(sin.length){if(y>H-80){doc.addPage();y=60}doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...AMB);doc.text("Confirmados sin mesa ("+sin.length+")",M,y);
+    doc.autoTable({startY:y+8,body:sin,theme:"plain",margin:{left:M,right:M},styles:{fontSize:11,textColor:TX,cellPadding:5,lineColor:[232,220,199],lineWidth:{bottom:.6}},columnStyles:{0:{fontStyle:"bold"}}})}}
+function pdfPuerta(doc){const M=44;let y=encabezado(doc,"Lista para la puerta","Marca la casilla cuando llegue cada invitado · "+C.PAPAS);
+  const fams=F.filter(f=>f.estado!=="no").sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));const body=[];
+  for(const f of fams){const ps=personas(f);body.push([{content:limpio(f.nombre)+(f.estado==="confirmado"?"":"  (no confirmó)"),colSpan:3,styles:{fontStyle:"bold",fillColor:CREMA,fontSize:12,textColor:TX}},{content:ps.length+(ps.length===1?" pers.":" pers."),styles:{fillColor:CREMA,halign:"right",textColor:MU}}]);
+    for(const p of ps){const m=(f.mesas||{})[p];body.push(["",limpio(etq(p,f)),m?"Mesa "+m:"—",(f.llegadas||{})[p]?"Llegó":""])}}
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(...MU);doc.text(limpio(fams.reduce((t,f)=>t+personas(f).length,0)+" personas en "+fams.length+" familias (confirmadas y sin responder)"),M,y);
+  doc.autoTable({startY:y+10,head:[["","Invitado","Mesa",""]],body,theme:"plain",margin:{left:M,right:M},showHead:"everyPage",
+    styles:{fontSize:12,textColor:TX,cellPadding:{top:7,bottom:7,left:6,right:6},valign:"middle",lineColor:[232,220,199],lineWidth:{bottom:.6}},headStyles:{textColor:MU,fontSize:9.5},
+    columnStyles:{0:{cellWidth:34},2:{cellWidth:70,halign:"center",fontStyle:"bold"},3:{cellWidth:56,halign:"center",textColor:VERDE,fontStyle:"bold"}},
+    didDrawCell:h=>{if(h.section==="body"&&h.column.index===0&&h.row.raw[0]===""){const s=14,x=h.cell.x+10,yy=h.cell.y+(h.cell.height-s)/2;doc.setDrawColor(...ORO);doc.setLineWidth(1.2);doc.roundedRect(x,yy,s,s,2,2,"S")}}})}
+async function hacerPdf(){const jsPDF=await cargarPdf();const doc=new jsPDF({unit:"pt",format:"a4"});const t=$("repTipo").value;
+  if(t==="mesas")pdfMesas(doc);else if(t==="puerta")pdfPuerta(doc);else pdfGeneral(doc);pies(doc);return doc}
+const nombrePdf=()=>({general:"lista-invitados",mesas:"mesas",puerta:"lista-puerta"}[$("repTipo").value]||"reporte")+"-revelacion-"+new Date().toISOString().slice(0,10)+".pdf";
+$("pdfBaja").onclick=async()=>{const b=$("pdfBaja");b.disabled=true;b.textContent="Generando…";try{(await hacerPdf()).save(nombrePdf());toast("PDF descargado")}catch(e){toast("No se pudo generar el PDF. Revisa tu conexión.")}b.disabled=false;b.textContent="Descargar PDF"};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]}))$("pdfComp").hidden=false}catch{}
+$("pdfComp").onclick=async()=>{const b=$("pdfComp");b.disabled=true;try{const doc=await hacerPdf();const file=new File([doc.output("blob")],nombrePdf(),{type:"application/pdf"});
+  await navigator.share({files:[file],title:"Lista de invitados",text:"Lista de invitados · Revelación de género"})}catch(e){if(e&&e.name!=="AbortError")toast("No se pudo compartir el PDF")}b.disabled=false};
 
 /* ---------- formulario ---------- */
 const listaNombres=t=>{const out=[];for(const x of String(t||"").split(/[,;\n]/)){const v=x.trim().slice(0,40);if(v&&!out.some(o=>o.toLowerCase()===v.toLowerCase()))out.push(v)}return out.slice(0,30)};
-function limpiar(){editId=null;$("fFam").reset();$("fAd").value=1;$("fNi").value=0;$("fTit").textContent="Agregar familia o grupo";$("fGuardar").textContent="Agregar";$("fCancel").hidden=true}
+function limpiar(){editId=null;$("fFam").hidden=true;$("fFam").reset();$("fAd").value=1;$("fNi").value=0;$("fTit").textContent="Agregar familia o grupo";$("fGuardar").textContent="Agregar";$("fCancel").hidden=true}
 function editar(f){editId=f.id;$("fNom").value=f.nombre;$("fAd").value=f.adultos;$("fNi").value=f.ninos;$("fLado").value=f.lado;$("fTel").value=f.tel||"";$("fInt").value=(f.integrantes||[]).join(", ");
-  $("fTit").textContent="Editando: "+f.nombre;$("fGuardar").textContent="Guardar cambios";$("fCancel").hidden=false;$("fFam").scrollIntoView({behavior:"smooth"})}
+  $("fFam").hidden=false;$("fTit").textContent="Editando: "+f.nombre;$("fGuardar").textContent="Guardar cambios";$("fCancel").hidden=false;$("fFam").scrollIntoView({behavior:"smooth"})}
 $("fCancel").onclick=limpiar;
 $("fFam").addEventListener("submit",e=>{e.preventDefault();const body={nombre:$("fNom").value.trim().slice(0,80),adultos:n($("fAd").value),ninos:n($("fNi").value),lado:$("fLado").value,tel:$("fTel").value.trim().slice(0,20),integrantes:listaNombres($("fInt").value)};
   if(!body.nombre)return;if(body.integrantes.length>body.adultos+body.ninos)body.adultos=Math.min(30,body.integrantes.length-body.ninos);const id=editId;limpiar();hacer(()=>id?db.upd(id,body):db.ins([body]),id?"Cambios guardados":"Agregado")});
@@ -301,12 +606,37 @@ $("abrirImp").onclick=()=>{$("imp").hidden=!$("imp").hidden};
 $("impOk").onclick=()=>{const rows=$("impTxt").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p[0]).map(p=>({nombre:p[0].slice(0,80),
   lado:/^l/i.test(p[1]||"")?"Leslie":/^a/i.test(p[1]||"")?"Ambos":"Erick",adultos:p[2]===undefined||p[2]===""?1:n(p[2]),ninos:n(p[3]),tel:(p[4]||"").slice(0,20),integrantes:listaNombres(p[5])}));
   if(!rows.length){toast("No encontré filas para importar");return}hacer(()=>db.ins(rows),rows.length+" familias agregadas").then(()=>{$("impTxt").value="";$("imp").hidden=true})};
-["qLado","qEst","plantilla"].forEach(i=>$(i).addEventListener("change",lista));$("q").addEventListener("input",lista);
-$("copiarTodo").onclick=async()=>{const L=F.map(f=>"• "+f.nombre+" ("+f.lado+") — "+EST[f.estado]+(f.estado==="confirmado"?", vienen "+(f.conf_adultos+f.conf_ninos):"")).join("\n");
-  try{await navigator.clipboard.writeText("Invitados · revelación\n"+L+"\nConfirmadas: "+$("kConf").textContent+" personas");toast("Resumen copiado")}catch{toast("No se pudo copiar")}};
+["plantilla","orden"].forEach(i=>$(i).addEventListener("change",lista));$("q").addEventListener("input",lista);
+$("nuevaFam").onclick=()=>{const f=$("fFam");if(f.hidden||editId){limpiar();f.hidden=false;$("fNom").focus()}else limpiar()};
 $("fAj").addEventListener("submit",e=>{e.preventDefault();const body={evento_inicio:desdeLima($("aIni").value),cierre_rsvp:desdeLima($("aRsvp").value),cierre_mensajes:desdeLima($("aMsj").value),
-  cierre_votos:desdeLima($("aVot").value),max_votos:Math.max(1,Math.min(10,n($("aMax").value)||2)),resultado:$("aRes").value||null};
-  for(const k in body)if(body[k]===null&&k!=="resultado")delete body[k];document.activeElement.blur();hacer(()=>db.aj(body),"Ajustes guardados")});
+  cierre_votos:desdeLima($("aVot").value),max_votos:Math.max(1,Math.min(10,n($("aMax").value)||2)),resultado:$("aRes").value||null,
+  num_mesas:Math.max(1,Math.min(40,parseInt($("aMesas").value,10)||8)),sillas_mesa:Math.max(1,Math.min(20,parseInt($("aSillas").value,10)||8))};
+  const pin=$("aPin").value.trim();if(pin&&!/^\d{4,8}$/.test(pin)){toast("El PIN debe tener de 4 a 8 números");return}body.pin_puerta=pin||null;
+  for(const k in body)if(body[k]===null&&k!=="resultado"&&k!=="pin_puerta")delete body[k];document.activeElement.blur();hacer(()=>db.aj(body),"Ajustes guardados")});
+
+/* ---------- revelar género ---------- */
+let gElegido=null;
+const nomG=g=>g==="nino"?C.NOMBRE_NINO:C.NOMBRE_NINA;
+const revDesde=()=>new Date(C.REVELAR_DESDE).getTime();
+const revListo=()=>Date.now()>=revDesde();
+function revEstado(){const b=$("revelar");b.disabled=false;b.title="";
+  if(A&&A.resultado){b.classList.add("hecho");b.textContent="✓ Revelado: "+(A.resultado==="nino"?"niño":"niña")}
+  else if(!revListo()){b.classList.remove("hecho");b.disabled=true;const f=new Date(revDesde()).toLocaleString("es-PE",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"America/Lima"});
+    b.textContent="🔒 Revelar género · desde "+f;b.title="Se habilita el "+f}
+  else{b.classList.remove("hecho");b.textContent="🎉 Revelar género"}}
+setInterval(()=>{if(A)revEstado()},30000);
+function revAbrir(){if(!revListo()&&!(A&&A.resultado)){toast("El botón se habilita el martes 8 de diciembre a las 6:30 p. m.");return}$("mrNino").textContent=C.NOMBRE_NINO;$("mrNina").textContent=C.NOMBRE_NINA;const hecho=A&&A.resultado;
+  $("mrPaso1").hidden=!!hecho;$("mrPaso2").hidden=true;$("mrHecho").hidden=!hecho;
+  if(hecho)$("mrHechoTxt").textContent="Ya revelaron que es "+(A.resultado==="nino"?"niño":"niña")+": "+nomG(A.resultado)+". Los invitados lo ven al abrir su invitación.";
+  $("mRev").hidden=false}
+$("revelar").onclick=revAbrir;$("mrCerrar").onclick=()=>{$("mRev").hidden=true};
+document.querySelectorAll(".mr-op").forEach(b=>b.onclick=()=>{gElegido=b.dataset.g;$("mrPaso1").hidden=true;$("mrPaso2").hidden=false;
+  $("mrTxt").textContent="¿Confirmas que es "+(gElegido==="nino"?"NIÑO":"NIÑA")+" ("+nomG(gElegido)+")? Todos los invitados lo verán y se cerrará la votación.";});
+$("mrNo").onclick=()=>{$("mrPaso1").hidden=false;$("mrPaso2").hidden=true};
+$("mrSi").onclick=async()=>{if(!gElegido)return;if(!revListo()){toast("Todavía no es hora de revelar");return}const now=new Date().toISOString();const body={resultado:gElegido,cierre_votos:now,cierre_mensajes:now};
+  if(!A||!A.cierre_rsvp||new Date(A.cierre_rsvp)>new Date())body.cierre_rsvp=now;
+  $("mrSi").disabled=true;await hacer(()=>db.aj(body),"¡Revelado! Los invitados ya pueden verlo 🎉");$("mrSi").disabled=false;$("mRev").hidden=true;revEstado()};
+$("mrDeshacer").onclick=async()=>{await hacer(()=>db.aj({resultado:null}),"Resultado oculto");$("mRev").hidden=true;revEstado()};
 
 /* ---------- pestañas ---------- */
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;

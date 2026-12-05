@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Puerta · Leslie & Erick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rápido y claro, para usar de pie en la entrada
+   IDEA: la lista de recepción del evento, con casillas grandes
+   PICTURE: el contador de llegadas arriba y la lista con botones grandes por persona
+   COLOUR and TYPE: beige y blanco, verde para "llegó", dorado de apoyo; Cormorant + Nunito Sans
+   LAYOUT: una columna; buscador fijo arriba, tarjetas por familia */
+:root{color-scheme:light;--bg:#f3ebdf;--card:#fffdf9;--ink:#2f261b;--mut:#7d6c55;--gold:#b8955a;--line:#e8dcc7;--ok:#3f7f3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Nunito Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,12px) 80px}
+h1{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pin{max-width:380px;margin:14vh auto 0;text-align:center}
+.pin input{width:100%;font:800 30px "Nunito Sans",sans-serif;letter-spacing:.3em;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);margin:16px 0 12px}
+.btn{min-height:52px;width:100%;border:0;border-radius:14px;background:var(--gold);color:#fff;font:800 18px "Nunito Sans",sans-serif;cursor:pointer}
+.err{color:#b4413b;min-height:1.3em;margin:10px 0 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 10px}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cont b{font:600 40px/1 "Cormorant Garamond",serif;color:var(--ok)}
+.cont span{color:var(--mut);font-size:14px;display:block}
+.barra{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.barra i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.busca{width:100%;font:18px "Nunito Sans",sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.filt{display:flex;gap:6px;margin-top:8px}
+.filt button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:800 15px "Nunito Sans",sans-serif;color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lista{display:grid;gap:10px;margin-top:6px}
+.fam{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fam.todos{border-color:var(--ok);background:#f2f8f0}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.cab b{font-size:19px;display:block}
+.cab small{color:var(--mut);font-size:14px}
+.est{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--line);color:var(--mut)}
+.est.si{background:#dcebd8;color:var(--ok)}
+.ps{display:grid;gap:8px}
+.p{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;min-height:60px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.p .box{width:36px;height:36px;border-radius:10px;border:2px solid #c9b28a;display:grid;place-items:center;font-size:22px;color:#fff}
+.p.si{border-color:var(--ok);background:#eaf4e7}
+.p.si .box{background:var(--ok);border-color:var(--ok)}
+.p .nm{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.p .nm small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.p .mesa{font:800 15px "Nunito Sans",sans-serif;padding:6px 10px;border-radius:10px;background:#f3e6cf;color:#6b5636;white-space:nowrap}
+.todo{margin-top:8px;min-height:44px;width:100%;border-radius:12px;border:1px dashed var(--gold);background:none;color:#8a6a34;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:24px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+.demo{display:inline-block;background:var(--ink);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+button:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<script>document.write('<script src="config.js?t='+Date.now()+'"><\/script>')</script>
+</head>
+<body>
+<div class="wrap">
+  <section class="card pin" id="vPin" hidden>
+    <h1>Recepción</h1>
+    <p style="color:var(--mut);margin:6px 0 0">Revelación de género · <span id="papas">Leslie &amp; Erick</span></p>
+    <form id="fPin"><input id="pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN" aria-label="PIN de la puerta">
+      <button class="btn" type="submit">Entrar</button><p class="err" id="pErr" role="alert"></p></form>
+  </section>
+
+  <section id="vApp" hidden>
+    <span class="demo" id="demo" hidden>Vista previa con datos de ejemplo</span>
+    <div class="top">
+      <div class="cont"><div><h1>Recepción</h1><span id="sub"></span></div><div style="text-align:right"><b id="cLl">0</b><span id="cTot">de 0 llegaron</span></div></div>
+      <div class="barra"><i id="bar" style="width:0"></i></div>
+      <input class="busca" id="q" type="search" placeholder="Buscar por nombre o familia…" aria-label="Buscar invitado">
+      <div class="filt" id="filt"><button data-f="" aria-pressed="true">Todos</button><button data-f="faltan" aria-pressed="false">Faltan</button><button data-f="llegaron" aria-pressed="false">Llegaron</button></div>
+    </div>
+    <div class="lista" id="lista"><p class="empty">Cargando…</p></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const C=Object.assign({PAPAS:"Leslie & Erick",FECHA_TEXTO:"Martes 8 de diciembre",HORA_TEXTO:"3:30 p. m."},window.CONFIG||{});
+const $=id=>document.getElementById(id);
+const DEMO=!C.SUPABASE_URL||!C.SUPABASE_KEY;
+let sb=null,PIN="",F=[],filtro="",ocupado=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)}
+const norm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const pers=f=>f.estado==="confirmado"&&(f.conf_adultos+f.conf_ninos)>0?f.conf_adultos+f.conf_ninos:(f.adultos||0)+(f.ninos||0);
+function personas(f){const ints=(f.integrantes||[]).slice(),b=ints.length,n=Math.max(pers(f),b);for(let i=b;i<n;i++)ints.push("Acompañante "+(i-b+1)+" · "+f.nombre);return ints}
+const etq=(p,f)=>p.endsWith(" · "+f.nombre)?p.slice(0,-(" · "+f.nombre).length):p;
+const hora=iso=>new Date(iso).toLocaleTimeString("es-PE",{hour:"numeric",minute:"2-digit",timeZone:"America/Lima"});
+$("papas").textContent=C.PAPAS;$("sub").textContent=C.FECHA_TEXTO+" · "+C.HORA_TEXTO;
+
+/* ---------- datos ---------- */
+const DEMO_F=[{id:"a",nombre:"Familia Gómez Chávez",lado:"Erick",estado:"confirmado",adultos:6,ninos:0,conf_adultos:6,conf_ninos:0,integrantes:["Janet","César","Ever","Margarita","Cristhian","Fabricio"],mesas:{Janet:1,"César":1,Ever:1,Margarita:1,Cristhian:1,Fabricio:1},llegadas:{Janet:new Date().toISOString()}},
+ {id:"b",nombre:"Tío Beto y Jenny",lado:"Erick",estado:"confirmado",adultos:2,ninos:1,conf_adultos:2,conf_ninos:1,integrantes:["Beto","Jenny","Thiago"],mesas:{Beto:2,Jenny:2,Thiago:2},llegadas:{}},
+ {id:"c",nombre:"Familia Manuyama Zuñiga",lado:"Leslie",estado:"invitado",adultos:2,ninos:2,conf_adultos:0,conf_ninos:0,integrantes:[],mesas:{},llegadas:{}},
+ {id:"d",nombre:"Tía Teresa",lado:"Erick",estado:"no",adultos:1,ninos:0,conf_adultos:0,conf_ninos:0,integrantes:["Tía Teresa"],mesas:{},llegadas:{}}];
+async function lista(){if(DEMO){if(!F.length)F=DEMO_F;return F}const {data,error}=await sb.rpc("puerta_lista",{p_pin:PIN});if(error)throw error;return data||[]}
+async function marcar(f,p,si){if(DEMO){f.llegadas=f.llegadas||{};if(si)f.llegadas[p]=new Date().toISOString();else delete f.llegadas[p];return}
+  const {error}=await sb.rpc("puerta_marcar",{p_pin:PIN,p_familia:f.id,p_persona:p,p_llego:si});if(error)throw error}
+
+/* ---------- pintar ---------- */
+function pintar(){
+  const act=F.filter(f=>f.estado!=="no");let tot=0,ll=0;
+  for(const f of act){const ps=personas(f);tot+=ps.length;ll+=ps.filter(p=>(f.llegadas||{})[p]).length}
+  $("cLl").textContent=ll;$("cTot").textContent="de "+tot+" llegaron";$("bar").style.width=(tot?ll/tot*100:0)+"%";
+  const q=norm($("q").value.trim()),box=$("lista");box.textContent="";let n=0;
+  const orden=[...F].sort((a,b)=>(a.estado==="confirmado"?0:a.estado==="no"?2:1)-(b.estado==="confirmado"?0:b.estado==="no"?2:1)||a.nombre.localeCompare(b.nombre,"es"));
+  for(const f of orden){const ps=personas(f),lg=f.llegadas||{};
+    if(q&&!norm(f.nombre).includes(q)&&!ps.some(p=>norm(p).includes(q)))continue;
+    const nl=ps.filter(p=>lg[p]).length;if(filtro==="faltan"&&nl>=ps.length)continue;if(filtro==="llegaron"&&!nl)continue;
+    n++;const d=el("div","fam"+(ps.length&&nl===ps.length?" todos":""));const cab=el("div","cab"),t=el("div");t.append(el("b",null,f.nombre),el("small",null,nl+" de "+ps.length+" llegaron"));
+    cab.append(t,el("span","est"+(f.estado==="confirmado"?" si":""),f.estado==="confirmado"?"Confirmó":f.estado==="no"?"Dijo que no":"No confirmó"));d.append(cab);
+    const pz=el("div","ps");
+    for(const p of ps){const si=!!lg[p];const b=el("button","p"+(si?" si":""));b.type="button";b.setAttribute("aria-pressed",String(si));
+      const bx=el("span","box",si?"✓":"");const nm=el("span","nm",etq(p,f));nm.append(el("small",null,si?"Llegó "+hora(lg[p]):"Toca para marcar llegada"));
+      const m=(f.mesas||{})[p];b.append(bx,nm,el("span","mesa",m?"Mesa "+m:"Sin mesa"));
+      b.onclick=async()=>{if(ocupado)return;ocupado=true;const nuevo=!lg[p];
+        try{await marcar(f,p,nuevo);if(nuevo){f.llegadas={...(f.llegadas||{}),[p]:new Date().toISOString()};toast("✓ "+etq(p,f)+(m?" · Mesa "+m:""))}else{const c={...(f.llegadas||{})};delete c[p];f.llegadas=c;toast("Llegada desmarcada")}pintar()}
+        catch(e){toast(/pin_invalido/.test(e.message||"")?"El PIN cambió. Vuelve a entrar.":"No se pudo guardar. Revisa la conexión.")}ocupado=false};
+      pz.append(b)}
+    d.append(pz);
+    if(ps.length>1&&nl<ps.length){const all=el("button","todo","Marcar llegada de toda la familia ("+(ps.length-nl)+")");all.type="button";
+      all.onclick=async()=>{if(ocupado)return;ocupado=true;try{for(const p of ps)if(!(f.llegadas||{})[p]){await marcar(f,p,true);f.llegadas={...(f.llegadas||{}),[p]:new Date().toISOString()}}toast("✓ "+f.nombre+" llegó")}catch{toast("No se pudo guardar. Revisa la conexión.")}ocupado=false;pintar()};d.append(all)}
+    box.append(d)}
+  if(!n)box.append(el("p","empty",F.length?"Nadie coincide con la búsqueda.":"No hay invitados."))}
+$("q").addEventListener("input",pintar);
+$("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtro=b.dataset.f;for(const x of $("filt").children)x.setAttribute("aria-pressed",String(x===b));pintar()});
+
+async function recargar(){if(ocupado||document.hidden)return;try{F=await lista();pintar()}catch(e){if(/pin_invalido/.test(e.message||"")){salir("El PIN cambió. Vuelve a entrar.")}}}
+function salir(msg){try{localStorage.removeItem("pin_puerta")}catch{}$("vApp").hidden=true;$("vPin").hidden=false;$("pErr").textContent=msg||""}
+async function entrar(){try{F=await lista()}catch(e){salir(/pin_invalido/.test(e.message||"")?"PIN incorrecto.":"No se pudo conectar. Revisa internet.");return}
+  try{localStorage.setItem("pin_puerta",PIN)}catch{}$("vPin").hidden=true;$("vApp").hidden=false;pintar();setInterval(recargar,8000)}
+$("fPin").addEventListener("submit",e=>{e.preventDefault();PIN=$("pin").value.trim();if(!/^\d{4,8}$/.test(PIN)){$("pErr").textContent="Escribe el PIN de 4 a 8 números.";return}entrar()});
+
+if(DEMO){$("demo").hidden=false;$("vApp").hidden=false;entrar()}
+else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js";
+  s.onload=()=>{sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false}});let g="";try{g=localStorage.getItem("pin_puerta")||""}catch{}
+    if(g){PIN=g;entrar()}else $("vPin").hidden=false};
+  s.onerror=()=>{$("vPin").hidden=false;$("pErr").textContent="No se pudo conectar. Revisa internet."};document.head.append(s)}
+}
+</script>
+</body>
+</html>
