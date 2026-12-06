@@ -475,7 +475,7 @@ function personas(f){const ints=(f.integrantes||[]).slice(),base=ints.length,nn=
 const NM=()=>Math.max(1,(A&&A.num_mesas)||8),NS=()=>Math.max(1,(A&&A.sillas_mesa)||8);
 const enAlcance=f=>f.estado==="confirmado"||($("mIncl").checked&&f.estado!=="no");
 function ocupacion(){const oc={};for(let m=1;m<=NM();m++)oc[m]=[];
-  for(const f of F){const ps=personas(f),mm=f.mesas||{};for(const p of ps){const m=mm[p];if(m&&oc[m])oc[m].push({f,p})}}return oc}
+  for(const f of F){if(f.estado==="no")continue;const ps=personas(f),mm=f.mesas||{};for(const p of ps){const m=mm[p];if(m&&oc[m])oc[m].push({f,p})}}return oc}
 async function guardarMesas(cambios,ok){try{for(const [id,m] of cambios)await db.upd(id,{mesas:m});if(ok)toast(ok)}catch(e){toast("No se pudo guardar: "+(e.message||e))}await recargar()}
 function selMesa(oc,necesita,etq){const s=el("select");s.append(new Option(etq,""));for(let m=1;m<=NM();m++){const libres=NS()-oc[m].length;const o=new Option("Mesa "+m+" · "+libres+(libres===1?" libre":" libres"),m);o.disabled=libres<necesita;s.append(o)}return s}
 function mesasRender(){
@@ -615,7 +615,14 @@ function editar(f){editId=f.id;$("fNom").value=f.nombre;$("fAd").value=f.adultos
   $("fFam").hidden=false;$("fTit").textContent="Editando: "+f.nombre;$("fGuardar").textContent="Guardar cambios";$("fCancel").hidden=false;$("fFam").scrollIntoView({behavior:"smooth"})}
 $("fCancel").onclick=limpiar;
 $("fFam").addEventListener("submit",e=>{e.preventDefault();const body={nombre:$("fNom").value.trim().slice(0,80),adultos:n($("fAd").value),ninos:n($("fNi").value),lado:$("fLado").value,tel:$("fTel").value.trim().slice(0,20),integrantes:listaNombres($("fInt").value)};
-  if(!body.nombre)return;if(body.integrantes.length>body.adultos+body.ninos)body.adultos=Math.min(30,body.integrantes.length-body.ninos);const id=editId;limpiar();hacer(()=>id?db.upd(id,body):db.ins([body]),id?"Cambios guardados":"Agregado")});
+  if(!body.nombre)return;if(body.integrantes.length>body.adultos+body.ninos)body.adultos=Math.min(30,body.integrantes.length-body.ninos);const id=editId;
+  const ant=id&&F.find(x=>x.id===id);
+  if(ant){if(ant.estado==="confirmado"){body.conf_adultos=body.adultos;body.conf_ninos=body.ninos}
+    // quita de mesas y de la puerta a quien ya no está en la familia
+    const ren=o=>{if(ant.nombre===body.nombre)return o||{};const r={};for(const [k,v] of Object.entries(o||{}))r[k.endsWith(" · "+ant.nombre)?k.slice(0,-ant.nombre.length)+body.nombre:k]=v;return r};
+    const nuevo={...ant,...body},vale=new Set(personas(nuevo)),filtra=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>vale.has(k)));
+    body.mesas=filtra(ren(ant.mesas));body.llegadas=filtra(ren(ant.llegadas))}
+  limpiar();hacer(()=>id?db.upd(id,body):db.ins([body]),id?"Cambios guardados":"Agregado")});
 $("abrirImp").onclick=()=>{$("imp").hidden=!$("imp").hidden};
 $("impOk").onclick=()=>{const rows=$("impTxt").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p[0]).map(p=>({nombre:p[0].slice(0,80),
   lado:/^l/i.test(p[1]||"")?"Leslie":/^a/i.test(p[1]||"")?"Ambos":"Erick",adultos:p[2]===undefined||p[2]===""?1:n(p[2]),ninos:n(p[3]),tel:(p[4]||"").slice(0,20),integrantes:listaNombres(p[5])}));
